@@ -3812,10 +3812,10 @@ caniuse-lite@^1.0.30001702, caniuse-lite@^1.0.30001716:
   resolved "https://registry.yarnpkg.com/caniuse-lite/-/caniuse-lite-1.0.30001718.tgz#dae13a9c80d517c30c6197515a96131c194d8f82"
   integrity sha512-AflseV1ahcSunK53NfEs9gFWgOEmzr0f+kaMFA4xiLZlr9Hzt7HxcSpIFcnNCUkz6R6dWKa54rUz3HUmI3nVcw==
 
-caprover-api@^0.0.27:
-  version "0.0.27"
-  resolved "https://registry.yarnpkg.com/caprover-api/-/caprover-api-0.0.27.tgz#b20e46d2a76b28b79155ee1f80c496f85e353ac9"
-  integrity sha512-vS10pN4TrVFiBchIcGGHZjyMYs1bTsk8p1Tf1SxYx54YcezOE+c4rjiMrN3rep31XKEf8TJQWwfi0gdQ27rmMQ==
+caprover-api@^0.0.28:
+  version "0.0.28"
+  resolved "https://registry.yarnpkg.com/caprover-api/-/caprover-api-0.0.28.tgz#a4a877707b2ed63a0cfd114e1675f6483bef4cbd"
+  integrity sha512-7Wgp5/qPr6nflaPOXfzH2sdFdJ6TvrLNJz4ZN7wQ8uf7GC+080VSGCQdW2axMSKC4jI3wDX0t8PS5xz+3VHhgA==
   dependencies:
     cross-fetch "^4.1.0"
 
