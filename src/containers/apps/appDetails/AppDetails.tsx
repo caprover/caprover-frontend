@@ -448,12 +448,7 @@ export class AppDetails extends ApiComponent<
         }
 
         return (
-            <Row
-                className={classnames('app-details-page', {
-                    'app-details-deployment-active':
-                        self.state.activeTabKey === DEPLOYMENT,
-                })}
-            >
+            <Row className="app-details-page">
                 {self.createEditAppModal()}
                 <Col span={24}>
                     <Card

@@ -885,14 +885,8 @@ hr {
     }
 }
 
-#main-content-layout:has(> .app-details-deployment-active),
 .deployment-tab,
 code.deployment-code {
-    --deployment-page-bg: color-mix(
-        in srgb,
-        var(--ant-color-bg-layout) 96%,
-        var(--ant-color-primary) 4%
-    );
     --deployment-card-bg: var(--ant-color-bg-container);
     --deployment-card-border: color-mix(
         in srgb,
@@ -970,48 +964,12 @@ code.deployment-code {
     --deployment-font-size-body: calc(var(--ant-font-size, 14px) - 1px);
 }
 
-#main-content-layout:has(> .app-details-deployment-active) {
-    padding: 0;
-    background: var(--deployment-page-bg);
-    display: flex;
-    flex-direction: column;
-    scrollbar-gutter: auto;
-}
-
-html[data-caprover-dark='false']
-    #main-content-layout:has(> .app-details-deployment-active) {
+html[data-caprover-dark='false'] .deployment-tab {
     color-scheme: light;
 }
 
-html[data-caprover-dark='true']
-    #main-content-layout:has(> .app-details-deployment-active) {
+html[data-caprover-dark='true'] .deployment-tab {
     color-scheme: dark;
-}
-
-#main-content-layout:has(> .app-details-deployment-active) > .app-details-page {
-    max-width: none;
-    width: 100%;
-    margin-inline: 0;
-    flex: 1;
-}
-
-.app-details-deployment-active .app-details-card > .ant-card-head {
-    background: var(--ant-color-bg-container);
-    padding: 24px 24px 0;
-}
-
-.app-details-deployment-active
-    .app-details-card
-    > .ant-card-body
-    > .ant-tabs
-    > .ant-tabs-nav {
-    background: var(--ant-color-bg-container);
-    padding-inline: 24px;
-    margin-bottom: 0;
-}
-
-.app-details-deployment-active .app-actions-spacer {
-    display: none;
 }
 
 .deployment-tab {
@@ -1019,12 +977,9 @@ html[data-caprover-dark='true']
     flex-direction: column;
     gap: 16px;
     width: 100%;
-    max-width: 1188px;
-    padding: 24px 24px 36px;
-    box-sizing: border-box;
+    max-width: 1140px;
     min-width: 0;
     overflow-wrap: anywhere;
-    background: var(--deployment-page-bg);
 }
 
 .deployment-card.ant-card {
@@ -1515,20 +1470,7 @@ code.deployment-code {
 }
 
 @media (max-width: 767px) {
-    .app-details-deployment-active .app-details-card > .ant-card-head {
-        padding: 20px 16px 0;
-    }
-
-    .app-details-deployment-active
-        .app-details-card
-        > .ant-card-body
-        > .ant-tabs
-        > .ant-tabs-nav {
-        padding-inline: 16px;
-    }
-
     .deployment-tab {
-        padding: 16px 16px 28px;
         gap: 14px;
     }
 
