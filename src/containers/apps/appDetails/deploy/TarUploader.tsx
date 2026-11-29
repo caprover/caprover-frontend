@@ -1,5 +1,5 @@
 import { InboxOutlined } from '@ant-design/icons'
-import { Button, message, Upload } from 'antd'
+import { Button, Flex, message, Upload } from 'antd'
 import { UploadChangeParam, UploadFile } from 'antd/lib/upload/interface'
 import { localize } from '../../../../utils/Language'
 import Toaster from '../../../../utils/Toaster'
@@ -76,8 +76,8 @@ export default class TarUploader extends ApiComponent<
 
     render() {
         return (
-            <div className="deployment-manual-form">
-                <div className="deployment-tar-dropzone">
+            <Flex vertical align="start" gap={12}>
+                <div style={{ width: '100%' }}>
                     <Upload.Dragger
                         name="files"
                         accept="*/*"
@@ -111,19 +111,17 @@ export default class TarUploader extends ApiComponent<
                     </Upload.Dragger>
                 </div>
 
-                <div className="deployment-form-actions">
-                    <Button
-                        disabled={!this.state.fileToBeUploaded}
-                        onClick={() => this.startUploadAndDeploy()}
-                        type="primary"
-                    >
-                        {localize(
-                            'apps.deploy_upload_app_button',
-                            'Upload & Deploy'
-                        )}
-                    </Button>
-                </div>
-            </div>
+                <Button
+                    disabled={!this.state.fileToBeUploaded}
+                    onClick={() => this.startUploadAndDeploy()}
+                    type="primary"
+                >
+                    {localize(
+                        'apps.deploy_upload_app_button',
+                        'Upload & Deploy'
+                    )}
+                </Button>
+            </Flex>
         )
     }
 }

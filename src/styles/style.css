@@ -893,80 +893,74 @@ hr {
     }
 }
 
-.deployment-tab {
-    --deployment-card-bg: var(--ant-color-bg-container);
-    --deployment-card-border: color-mix(
-        in srgb,
-        var(--ant-color-border-secondary) 90%,
-        var(--ant-color-primary) 10%
-    );
-    --deployment-card-shadow: var(
-        --caprover-surface-shadow,
-        0 1px 2px color-mix(in srgb, var(--ant-color-text) 6%, transparent)
-    );
-    --deployment-history-header-bg: color-mix(
-        in srgb,
-        var(--ant-color-bg-container) 89%,
-        var(--ant-color-primary) 11%
-    );
-    --deployment-settings-header-bg: color-mix(
-        in srgb,
-        var(--ant-color-bg-container) 95%,
-        var(--ant-color-text) 5%
-    );
-    --deployment-active-bar-bg: color-mix(
-        in srgb,
-        var(--ant-color-bg-container) 96%,
-        var(--ant-color-primary) 4%
-    );
-    --deployment-divider: color-mix(
-        in srgb,
-        var(--ant-color-border-secondary) 94%,
-        var(--ant-color-primary) 6%
-    );
-    --deployment-text-primary: var(--ant-color-text);
-    --deployment-text-secondary: var(--ant-color-text-secondary);
-    --deployment-icon-muted: var(--ant-color-text-secondary);
-    --deployment-status-active-bg: color-mix(
+html[data-caprover-dark='false'] {
+    color-scheme: light;
+}
+
+html[data-caprover-dark='true'] {
+    color-scheme: dark;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: var(--ant-font-size-sm, 12px);
+    font-weight: 500;
+    line-height: 18px;
+    white-space: nowrap;
+}
+
+.status-pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.status-pill-success {
+    background: color-mix(
         in srgb,
         var(--ant-color-success) 14%,
         var(--ant-color-bg-container)
     );
-    --deployment-status-active-text: color-mix(
+    color: color-mix(
         in srgb,
         var(--ant-color-success-text) 55%,
         var(--ant-color-text) 45%
     );
-    --deployment-status-active-dot: var(--ant-color-success);
-    --deployment-status-failed-bg: color-mix(
+}
+
+.status-pill-success .status-pill-dot {
+    background: var(--ant-color-success);
+}
+
+.status-pill-error {
+    background: color-mix(
         in srgb,
         var(--ant-color-error) 14%,
         var(--ant-color-bg-container)
     );
-    --deployment-status-failed-text: color-mix(
+    color: color-mix(
         in srgb,
         var(--ant-color-error-text) 65%,
         var(--ant-color-text) 35%
     );
-    --deployment-status-succeeded-bg: color-mix(
+}
+
+.status-pill-neutral {
+    background: color-mix(
         in srgb,
         var(--ant-color-bg-container) 91%,
         var(--ant-color-primary) 9%
     );
-    --deployment-status-succeeded-text: color-mix(
+    color: color-mix(
         in srgb,
         var(--ant-color-text-secondary) 85%,
         var(--ant-color-text) 15%
     );
-    --deployment-font-size-body: calc(var(--ant-font-size, 14px) - 1px);
-}
-
-html[data-caprover-dark='false'] .deployment-tab {
-    color-scheme: light;
-}
-
-html[data-caprover-dark='true'] .deployment-tab {
-    color-scheme: dark;
 }
 
 .deployment-tab {
@@ -979,46 +973,27 @@ html[data-caprover-dark='true'] .deployment-tab {
     overflow-wrap: anywhere;
 }
 
-.deployment-card.ant-card {
+.deployment-tab > .ant-card {
     min-width: 0;
-    background: var(--deployment-card-bg);
-    border: var(--caprover-border-width, 1px) solid
-        var(--deployment-card-border);
-    border-radius: var(--caprover-surface-radius, 10px);
-    box-shadow: var(--deployment-card-shadow);
     overflow: hidden;
+    box-shadow: var(--caprover-surface-shadow, none);
 }
 
-.deployment-card > .ant-card-head {
-    min-height: 50px;
-    padding: 0 18px;
-    border-bottom: 1px solid var(--deployment-card-border);
-}
-
-.deployment-card > .ant-card-head .ant-card-head-title {
-    padding: 12px 0;
+.deployment-tab .ant-card-head-title {
     white-space: normal;
 }
 
-.deployment-card > .ant-card-head .ant-card-extra {
-    padding: 8px 0;
-}
-
 .deployment-history-card > .ant-card-head {
-    background: var(--deployment-history-header-bg);
+    background: var(--ant-color-primary-bg);
 }
 
 .deployment-settings-card > .ant-card-head {
-    background: var(--deployment-settings-header-bg);
+    background: var(--ant-color-bg-layout);
 }
 
 .deployment-history-card.ant-card > .ant-card-body,
 .deployment-settings-card.ant-card > .ant-card-body {
     padding: 0;
-}
-
-.deployment-manual-card.ant-card > .ant-card-body {
-    padding: 18px 20px;
 }
 
 .deployment-card-heading {
@@ -1032,22 +1007,17 @@ html[data-caprover-dark='true'] .deployment-tab {
     font-size: var(--ant-font-size-lg, 16px);
     font-weight: var(--caprover-heading-weight, 600);
     line-height: 1.4;
-    color: var(--deployment-text-primary);
     letter-spacing: var(--caprover-heading-tracking, -0.02em);
 }
 
-.deployment-header-icon,
-.deployment-subsection-icon {
+.deployment-icon-muted {
     flex-shrink: 0;
-    color: var(--deployment-icon-muted);
+    color: var(--ant-color-text-secondary);
 }
 
-.deployment-header-icon-primary {
+.deployment-icon-primary {
+    flex-shrink: 0;
     color: var(--ant-color-primary);
-}
-
-.deployment-active-section {
-    min-width: 0;
 }
 
 .deployment-active-bar {
@@ -1056,8 +1026,9 @@ html[data-caprover-dark='true'] .deployment-tab {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 8px 16px;
-    padding: 12px 18px;
-    background: var(--deployment-active-bar-bg);
+    padding: 12px 24px;
+    background: var(--ant-color-fill-quaternary);
+    font-size: calc(var(--ant-font-size, 14px) - 1px);
 }
 
 .deployment-active-summary {
@@ -1065,24 +1036,9 @@ html[data-caprover-dark='true'] .deployment-tab {
     flex: 1 1 auto;
 }
 
-.deployment-version-label,
-.deployment-table-version {
-    font-size: var(--ant-font-size, 14px);
+.deployment-version-label {
     font-weight: var(--caprover-heading-weight, 600);
-    color: var(--deployment-text-primary);
     white-space: nowrap;
-}
-
-.deployment-meta-text,
-.deployment-meta-muted,
-.deployment-empty-text {
-    font-size: var(--deployment-font-size-body);
-    color: var(--deployment-text-secondary);
-    line-height: 1.45;
-}
-
-.deployment-meta-muted {
-    opacity: 0.85;
 }
 
 .deployment-git-hash {
@@ -1095,18 +1051,18 @@ html[data-caprover-dark='true'] .deployment-tab {
 }
 
 .deployment-build-banner {
-    padding: 0 18px 12px;
-    background: var(--deployment-active-bar-bg);
+    padding: 0 24px 12px;
+    background: var(--ant-color-fill-quaternary);
 }
 
 .deployment-build-logs {
-    padding: 0 18px 16px;
-    background: var(--deployment-active-bar-bg);
+    padding: 0 24px 16px;
+    background: var(--ant-color-fill-quaternary);
 }
 
 .deployment-inline-alert {
-    padding: 12px 18px;
-    border-top: 1px solid var(--deployment-divider);
+    padding: 12px 24px;
+    border-top: 1px solid var(--ant-color-border-secondary);
 }
 
 .deployment-action-link.ant-btn {
@@ -1115,7 +1071,7 @@ html[data-caprover-dark='true'] .deployment-tab {
     border: 0;
     background: transparent;
     box-shadow: none;
-    font-size: var(--deployment-font-size-body);
+    font-size: calc(var(--ant-font-size, 14px) - 1px);
     font-weight: 500;
     gap: 5px;
 }
@@ -1129,50 +1085,12 @@ html[data-caprover-dark='true'] .deployment-tab {
     background: transparent;
 }
 
-.deployment-status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 2px 10px;
-    border-radius: 999px;
-    font-size: var(--ant-font-size-sm, 12px);
-    font-weight: 500;
-    line-height: 18px;
-    white-space: nowrap;
-}
-
-.deployment-status-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    flex-shrink: 0;
-}
-
-.deployment-status-active {
-    background: var(--deployment-status-active-bg);
-    color: var(--deployment-status-active-text);
-}
-
-.deployment-status-active .deployment-status-dot {
-    background: var(--deployment-status-active-dot);
-}
-
-.deployment-status-failed {
-    background: var(--deployment-status-failed-bg);
-    color: var(--deployment-status-failed-text);
-}
-
-.deployment-status-succeeded {
-    background: var(--deployment-status-succeeded-bg);
-    color: var(--deployment-status-succeeded-text);
-}
-
 .deployment-history-table-wrap:not([hidden]) {
-    border-top: 1px solid var(--deployment-divider);
+    border-top: 1px solid var(--ant-color-border-secondary);
 }
 
 .deployment-history-unavailable {
-    padding: 16px 18px;
+    padding: 16px 24px;
 }
 
 .deployment-history-table.ant-table-wrapper .ant-table {
@@ -1184,52 +1102,43 @@ html[data-caprover-dark='true'] .deployment-tab {
 }
 
 .deployment-history-table.ant-table-wrapper .ant-table thead > tr > th {
-    background: var(--deployment-card-bg);
-    color: var(--deployment-text-secondary);
+    background: var(--ant-color-bg-container);
     font-size: var(--ant-font-size-sm, 12px);
     font-weight: 500;
     padding: 10px 12px;
-    border-bottom: 1px solid var(--deployment-divider);
     white-space: nowrap;
-}
-
-.deployment-history-table.ant-table-wrapper .ant-table thead > tr > th::before {
-    display: none;
 }
 
 .deployment-history-table.ant-table-wrapper .ant-table tbody > tr > td {
     padding: 11px 12px;
-    border-bottom: 1px solid var(--deployment-divider);
     vertical-align: middle;
+    font-size: calc(var(--ant-font-size, 14px) - 1px);
 }
 
 .deployment-history-table.ant-table-wrapper .ant-table thead > tr > th:first-child,
 .deployment-history-table.ant-table-wrapper .ant-table tbody > tr > td:first-child {
-    padding-inline-start: 18px;
+    padding-inline-start: 24px;
 }
 
 .deployment-history-table.ant-table-wrapper .ant-table thead > tr > th:last-child,
 .deployment-history-table.ant-table-wrapper .ant-table tbody > tr > td:last-child {
-    padding-inline-end: 18px;
+    padding-inline-end: 24px;
 }
 
-.deployment-history-table.ant-table-wrapper .ant-table tbody > tr:last-child > td {
+.deployment-history-table.ant-table-wrapper .ant-table tbody > tr:last-child > td,
+.deployment-history-table.ant-table-wrapper .ant-table .ant-table-placeholder > td {
     border-bottom: 0;
 }
 
 .deployment-history-table.ant-table-wrapper .ant-table .ant-table-placeholder > td {
-    padding: 16px 18px;
-    border-bottom: 0;
-}
-
-.deployment-empty-text {
+    padding: 16px 24px;
     text-align: start;
 }
 
 .deployment-history-table.ant-table-wrapper .ant-table-pagination.ant-pagination {
     margin: 0;
-    padding: 10px 18px;
-    border-top: 1px solid var(--deployment-divider);
+    padding: 10px 24px;
+    border-top: 1px solid var(--ant-color-border-secondary);
 }
 
 .deployment-table-image {
@@ -1253,46 +1162,45 @@ html[data-caprover-dark='true'] .deployment-tab {
 
     .deployment-history-table.ant-table-wrapper .ant-table thead > tr > th:first-child,
     .deployment-history-table.ant-table-wrapper .ant-table tbody > tr > td:first-child {
-        padding-inline-start: 14px;
+        padding-inline-start: 16px;
     }
 
     .deployment-history-table.ant-table-wrapper .ant-table thead > tr > th:last-child,
     .deployment-history-table.ant-table-wrapper .ant-table tbody > tr > td:last-child {
-        padding-inline-end: 14px;
+        padding-inline-end: 16px;
+    }
+
+    .deployment-active-bar {
+        padding-inline: 16px;
     }
 
     .deployment-table-image {
-        max-width: 136px;
+        max-width: 120px;
     }
 }
 
 .deployment-settings-row {
-    padding: 16px 18px;
+    padding: 18px 24px;
     min-width: 0;
 }
 
 .deployment-settings-row + .deployment-settings-row {
-    border-block-start: 1px solid var(--deployment-divider);
+    border-block-start: 1px solid var(--ant-color-border-secondary);
 }
 
 .deployment-subsection-heading {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 5px;
-}
-
-.deployment-subsection-title {
-    font-size: var(--ant-font-size, 14px);
+    margin-bottom: 6px;
     font-weight: var(--caprover-heading-weight, 600);
-    color: var(--deployment-text-primary);
-    line-height: 1.4;
 }
 
 .deployment-settings-meta {
     min-height: 24px;
     display: flex;
     align-items: center;
+    font-size: calc(var(--ant-font-size, 14px) - 1px);
 }
 
 .deployment-settings-meta code {
@@ -1300,19 +1208,8 @@ html[data-caprover-dark='true'] .deployment-tab {
     overflow-wrap: anywhere;
 }
 
-.deployment-repo-value {
-    overflow-wrap: anywhere;
-}
-
 .deployment-settings-actions {
     margin-top: 12px;
-}
-
-.deployment-settings-actions .ant-btn,
-.deployment-manual-trigger .ant-btn:not(.deployment-action-link) {
-    height: 32px;
-    padding-inline: 12px;
-    font-size: var(--deployment-font-size-body);
 }
 
 @media (min-width: 1120px) {
@@ -1324,12 +1221,12 @@ html[data-caprover-dark='true'] .deployment-tab {
     .deployment-settings-grid > .deployment-settings-row {
         display: flex;
         flex-direction: column;
-        padding: 18px;
+        padding: 18px 24px;
     }
 
     .deployment-settings-grid > .deployment-settings-row + .deployment-settings-row {
         border-block-start: 0;
-        border-inline-start: 1px solid var(--deployment-divider);
+        border-inline-start: 1px solid var(--ant-color-border-secondary);
     }
 
     .deployment-settings-grid .deployment-settings-summary {
@@ -1347,26 +1244,19 @@ html[data-caprover-dark='true'] .deployment-tab {
 .deployment-settings-editor {
     margin-block-start: 14px;
     padding-block-start: 14px;
-    border-block-start: 1px solid var(--deployment-divider);
-}
-
-.deployment-editor-description,
-.deployment-manual-description {
-    font-size: var(--deployment-font-size-body);
-    line-height: 1.5;
-    color: var(--deployment-text-secondary);
+    border-block-start: 1px solid var(--ant-color-border-secondary);
 }
 
 .deployment-editor-description {
     margin: 0 0 12px;
+    font-size: calc(var(--ant-font-size, 14px) - 1px);
 }
 
 .deployment-settings-editor label {
     display: inline-block;
     margin-bottom: 4px;
-    font-size: var(--deployment-font-size-body);
+    font-size: calc(var(--ant-font-size, 14px) - 1px);
     font-weight: 500;
-    color: var(--deployment-text-primary);
 }
 
 .deployment-manual-header-expanded {
@@ -1377,13 +1267,9 @@ html[data-caprover-dark='true'] .deployment-tab {
     flex-wrap: wrap;
 }
 
-.deployment-manual-header-copy {
-    min-width: 0;
-    flex: 1 1 280px;
-}
-
 .deployment-manual-description {
-    margin: 5px 0 0;
+    margin: 6px 0 0;
+    font-size: calc(var(--ant-font-size, 14px) - 1px);
 }
 
 .deployment-manual-trigger {
@@ -1397,7 +1283,7 @@ html[data-caprover-dark='true'] .deployment-tab {
 .deployment-manual-options {
     margin-top: 16px;
     padding-top: 16px;
-    border-top: 1px solid var(--deployment-divider);
+    border-top: 1px solid var(--ant-color-border-secondary);
 }
 
 .deployment-method-group.ant-radio-group {
@@ -1409,47 +1295,16 @@ html[data-caprover-dark='true'] .deployment-tab {
     margin-top: 14px;
 }
 
-.deployment-manual-form {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-}
-
-.deployment-tar-dropzone,
-.deployment-manual-code-input {
-    width: 100%;
-}
-
 .deployment-manual-single-input {
     width: 100%;
     max-width: 560px;
-}
-
-.deployment-form-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.deployment-docs-footer {
-    padding-inline: 2px;
-}
-
-.deployment-docs-footer a {
-    color: var(--deployment-text-secondary);
-    transition: color 0.15s ease;
-}
-
-.deployment-docs-footer a:hover {
-    color: var(--ant-color-link);
 }
 
 .deployment-docs-link {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-size: var(--deployment-font-size-body);
+    font-size: calc(var(--ant-font-size, 14px) - 1px);
     font-weight: 500;
 }
 
@@ -1458,14 +1313,14 @@ html[data-caprover-dark='true'] .deployment-tab {
         gap: 14px;
     }
 
-    .deployment-card > .ant-card-head {
-        padding: 0 14px;
-    }
-
+    .deployment-tab > .ant-card > .ant-card-head,
     .deployment-active-bar,
-    .deployment-settings-row,
-    .deployment-manual-card.ant-card > .ant-card-body {
-        padding: 14px;
+    .deployment-build-banner,
+    .deployment-build-logs,
+    .deployment-inline-alert,
+    .deployment-history-unavailable,
+    .deployment-settings-row {
+        padding-inline: 16px;
     }
 
     .deployment-table-image {

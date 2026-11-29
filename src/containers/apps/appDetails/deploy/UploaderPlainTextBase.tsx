@@ -1,4 +1,4 @@
-import { Button, Input } from 'antd'
+import { Button, Flex, Input } from 'antd'
 import { localize } from '../../../../utils/Language'
 import Toaster from '../../../../utils/Toaster'
 import ApiComponent from '../../../global/ApiComponent'
@@ -93,35 +93,34 @@ export default abstract class UploaderPlainTextBase extends ApiComponent<
     render() {
         const self = this
         return (
-            <div className="deployment-manual-form">
+            <Flex vertical align="start" gap={12}>
                 <div
                     className={
                         self.isSingleLine()
                             ? 'deployment-manual-single-input'
-                            : 'deployment-manual-code-input'
+                            : undefined
                     }
+                    style={self.isSingleLine() ? undefined : { width: '100%' }}
                 >
                     {self.createTextArea()}
                 </div>
-                <div className="deployment-form-actions">
-                    <Button
-                        disabled={
-                            self.state.uploadInProcess ||
-                            !self.state.userEnteredValue.trim()
-                        }
-                        type="primary"
-                        onClick={() =>
-                            self.startDeploy(
-                                self.convertDataToCaptainDefinition(
-                                    self.state.userEnteredValue
-                                )
+                <Button
+                    disabled={
+                        self.state.uploadInProcess ||
+                        !self.state.userEnteredValue.trim()
+                    }
+                    type="primary"
+                    onClick={() =>
+                        self.startDeploy(
+                            self.convertDataToCaptainDefinition(
+                                self.state.userEnteredValue
                             )
-                        }
-                    >
-                        {localize('apps.deploy_now_button', 'Deploy Now')}
-                    </Button>
-                </div>
-            </div>
+                        )
+                    }
+                >
+                    {localize('apps.deploy_now_button', 'Deploy Now')}
+                </Button>
+            </Flex>
         )
     }
 }

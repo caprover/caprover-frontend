@@ -186,13 +186,13 @@ export default class Deployment extends ApiComponent<
 
         return (
             <Card
-                className="deployment-card deployment-history-card"
+                className="deployment-history-card"
                 title={
                     <div className="deployment-card-heading">
                         <History
                             size={16}
                             strokeWidth={1.9}
-                            className="deployment-header-icon deployment-header-icon-primary"
+                            className="deployment-icon-primary"
                             aria-hidden="true"
                         />
                         <h3>
@@ -240,19 +240,14 @@ export default class Deployment extends ApiComponent<
                     key={`${appName}-${this.state.buildLogRecreationId}`}
                 >
                     {active ? (
-                        <Flex
-                            align="center"
-                            wrap
-                            gap="6px 10px"
-                            className="deployment-active-meta"
-                        >
+                        <Flex align="center" wrap gap="6px 10px">
                             <span className="deployment-version-label">
                                 {localize('apps.deploy_version', 'Version')}{' '}
                                 {deployedVersion}
                             </span>
-                            <span className="deployment-status-pill deployment-status-active">
+                            <span className="status-pill status-pill-success">
                                 <span
-                                    className="deployment-status-dot"
+                                    className="status-pill-dot"
                                     aria-hidden="true"
                                 />
                                 {localize(
@@ -262,7 +257,7 @@ export default class Deployment extends ApiComponent<
                             </span>
                             <code>{active.deployedImageName}</code>
                             {active.timeStamp && (
-                                <span className="deployment-meta-text">
+                                <span className="muted-description">
                                     <Timestamp timestamp={active.timeStamp} />
                                 </span>
                             )}
@@ -282,7 +277,7 @@ export default class Deployment extends ApiComponent<
                                     {deployedVersion}
                                 </span>
                             )}
-                            <span className="deployment-meta-text">
+                            <span className="muted-description">
                                 {noDeployment
                                     ? localize(
                                           'apps.deploy_no_active',
@@ -372,26 +367,24 @@ export default class Deployment extends ApiComponent<
         return (
             <section className="deployment-settings-row" aria-label={gitLabel}>
                 <div className="deployment-settings-summary">
-                    <div className="deployment-settings-info">
+                    <div>
                         <div className="deployment-subsection-heading">
                             <GitBranch
                                 size={15}
                                 strokeWidth={1.85}
-                                className="deployment-subsection-icon"
+                                className="deployment-icon-muted"
                                 aria-hidden="true"
                             />
-                            <span className="deployment-subsection-title">
-                                {gitLabel}
-                            </span>
+                            <span>{gitLabel}</span>
                         </div>
                         <div className="deployment-settings-meta">
                             {repoInfo.repo ? (
-                                <span className="deployment-meta-text deployment-repo-value">
+                                <span className="muted-description">
                                     {repoInfo.repo}
                                     {repoInfo.branch && ` · ${repoInfo.branch}`}
                                 </span>
                             ) : (
-                                <span className="deployment-meta-text">
+                                <span className="muted-description">
                                     {localize(
                                         'apps.deploy_git_not_configured',
                                         'No repository configured'
@@ -442,7 +435,7 @@ export default class Deployment extends ApiComponent<
                 </div>
                 {gitDraft && (
                     <div className="deployment-settings-editor">
-                        <p className="deployment-editor-description">
+                        <p className="deployment-editor-description muted-description">
                             {localize(
                                 'apps.deploy_method_github_description',
                                 'Enter your repository information in the form and save. Then copy the URL in the box as a webhook on Github, Bitbucket, Gitlab and etc. Once you push a commit, CapRover starts a new build.'
@@ -524,20 +517,18 @@ export default class Deployment extends ApiComponent<
         return (
             <section className="deployment-settings-row" aria-label={cliLabel}>
                 <div className="deployment-settings-summary">
-                    <div className="deployment-settings-info">
+                    <div>
                         <div className="deployment-subsection-heading">
                             <SquareTerminal
                                 size={15}
                                 strokeWidth={1.85}
-                                className="deployment-subsection-icon"
+                                className="deployment-icon-muted"
                                 aria-hidden="true"
                             />
-                            <span className="deployment-subsection-title">
-                                {cliLabel}
-                            </span>
+                            <span>{cliLabel}</span>
                         </div>
                         <div className="deployment-settings-meta">
-                            <span className="deployment-meta-text">
+                            <span className="muted-description">
                                 {tokenConfig?.enabled
                                     ? localize(
                                           'apps.deploy_app_token_enabled',
@@ -573,7 +564,7 @@ export default class Deployment extends ApiComponent<
                 </div>
                 {this.state.cliExpanded && (
                     <div className="deployment-settings-editor">
-                        <p className="deployment-editor-description">
+                        <p className="deployment-editor-description muted-description">
                             {Utils.formatText(
                                 localize(
                                     'apps.deploy_cli_description_part1',
@@ -674,17 +665,15 @@ export default class Deployment extends ApiComponent<
                 aria-label={pathHeading}
             >
                 <div className="deployment-settings-summary">
-                    <div className="deployment-settings-info">
+                    <div>
                         <div className="deployment-subsection-heading">
                             <FileText
                                 size={15}
                                 strokeWidth={1.85}
-                                className="deployment-subsection-icon"
+                                className="deployment-icon-muted"
                                 aria-hidden="true"
                             />
-                            <span className="deployment-subsection-title">
-                                {pathHeading}
-                            </span>
+                            <span>{pathHeading}</span>
                         </div>
                         <div className="deployment-settings-meta">
                             <code>{savedPath || './captain-definition'}</code>
@@ -712,7 +701,7 @@ export default class Deployment extends ApiComponent<
                 </div>
                 {editing && (
                     <div className="deployment-settings-editor">
-                        <p className="deployment-editor-description">
+                        <p className="deployment-editor-description muted-description">
                             {Utils.formatText(
                                 localize(
                                     'apps.deploy_captain_definition_relative_path_hint_tooltip',
@@ -783,20 +772,20 @@ export default class Deployment extends ApiComponent<
             onUploadSucceeded: () => this.onUploadSuccess(),
         }
         return (
-            <Card className="deployment-card deployment-manual-card">
+            <Card>
                 <div
                     className={
                         manualExpanded
-                            ? 'deployment-manual-header deployment-manual-header-expanded'
-                            : 'deployment-manual-header'
+                            ? 'deployment-manual-header-expanded'
+                            : undefined
                     }
                 >
-                    <div className="deployment-manual-header-copy">
+                    <div>
                         <div className="deployment-card-heading">
                             <Box
                                 size={16}
                                 strokeWidth={1.85}
-                                className="deployment-header-icon"
+                                className="deployment-icon-muted"
                                 aria-hidden="true"
                             />
                             <h3 id="deployment-manual-title">
@@ -808,7 +797,7 @@ export default class Deployment extends ApiComponent<
                         </div>
                         <p
                             id="deployment-manual-description"
-                            className="deployment-manual-description"
+                            className="deployment-manual-description muted-description"
                         >
                             {localize(
                                 'apps.deploy_manual_description',
@@ -933,13 +922,13 @@ export default class Deployment extends ApiComponent<
                     snapshot.deployedVersion
                 )}
                 <Card
-                    className="deployment-card deployment-settings-card"
+                    className="deployment-settings-card"
                     title={
                         <div className="deployment-card-heading">
                             <Settings
                                 size={16}
                                 strokeWidth={1.85}
-                                className="deployment-header-icon"
+                                className="deployment-icon-muted"
                                 aria-hidden="true"
                             />
                             <h3>
@@ -984,17 +973,15 @@ export default class Deployment extends ApiComponent<
                     </div>
                 </Card>
                 {this.renderManualDeployment()}
-                <div className="deployment-docs-footer">
-                    <NewTabLink url="https://caprover.com/docs/deployment-methods.html">
-                        <span className="deployment-docs-link">
-                            {localize(
-                                'apps.deploy_methods_docs',
-                                'Deployment methods'
-                            )}
-                            <ExternalLink size={13} aria-hidden="true" />
-                        </span>
-                    </NewTabLink>
-                </div>
+                <NewTabLink url="https://caprover.com/docs/deployment-methods.html">
+                    <span className="deployment-docs-link">
+                        {localize(
+                            'apps.deploy_methods_docs',
+                            'Deployment methods'
+                        )}
+                        <ExternalLink size={13} aria-hidden="true" />
+                    </span>
+                </NewTabLink>
             </div>
         )
     }

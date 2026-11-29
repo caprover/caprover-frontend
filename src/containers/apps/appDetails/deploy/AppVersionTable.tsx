@@ -16,11 +16,8 @@ export default class AppVersionTable extends Component<{
         const imageName = versionDetails.deployedImageName
         if (imageName && version === this.props.deployedVersion) {
             return (
-                <span className="deployment-status-pill deployment-status-active">
-                    <span
-                        className="deployment-status-dot"
-                        aria-hidden="true"
-                    />
+                <span className="status-pill status-pill-success">
+                    <span className="status-pill-dot" aria-hidden="true" />
                     {localize('apps.deploy_status_active', 'Active')}
                 </span>
             )
@@ -34,7 +31,7 @@ export default class AppVersionTable extends Component<{
                         'No deployed image'
                     )}
                 >
-                    <span className="deployment-status-pill deployment-status-failed">
+                    <span className="status-pill status-pill-error">
                         {localize('apps.deploy_status_failed', 'Failed')}
                     </span>
                 </Tooltip>
@@ -42,7 +39,7 @@ export default class AppVersionTable extends Component<{
         }
 
         return (
-            <span className="deployment-status-pill deployment-status-succeeded">
+            <span className="status-pill status-pill-neutral">
                 {localize('apps.deploy_status_succeeded', 'Succeeded')}
             </span>
         )
@@ -80,7 +77,7 @@ export default class AppVersionTable extends Component<{
                 title: localize('apps.deploy_version', 'Version'),
                 dataIndex: 'version' as 'version',
                 render: (version: number) => (
-                    <span className="deployment-table-version">
+                    <span className="deployment-version-label">
                         {localize('apps.deploy_version', 'Version')} {version}
                     </span>
                 ),
@@ -103,10 +100,7 @@ export default class AppVersionTable extends Component<{
                             </code>
                         </Tooltip>
                     ) : (
-                        <span
-                            className="deployment-meta-muted"
-                            aria-hidden="true"
-                        >
+                        <span className="muted-description" aria-hidden="true">
                             —
                         </span>
                     ),
@@ -116,7 +110,7 @@ export default class AppVersionTable extends Component<{
                 dataIndex: 'timeStamp' as 'timeStamp',
                 render: (timeStamp: string) => {
                     return timeStamp ? (
-                        <span className="deployment-meta-text deployment-table-time">
+                        <span className="muted-description deployment-table-time">
                             <Timestamp timestamp={timeStamp} />
                         </span>
                     ) : undefined
@@ -129,7 +123,7 @@ export default class AppVersionTable extends Component<{
                     if (!gitHashOriginal) {
                         return (
                             <span
-                                className="deployment-meta-muted"
+                                className="muted-description"
                                 aria-hidden="true"
                             >
                                 —
@@ -227,12 +221,12 @@ export default class AppVersionTable extends Component<{
                 dataSource={versions}
                 locale={{
                     emptyText: (
-                        <div className="deployment-empty-text">
+                        <span className="muted-description">
                             {localize(
                                 'apps.deploy_history_empty',
                                 'No deployment history yet'
                             )}
-                        </div>
+                        </span>
                     ),
                 }}
             />

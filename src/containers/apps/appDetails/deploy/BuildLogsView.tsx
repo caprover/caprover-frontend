@@ -126,7 +126,7 @@ export default class BuildLogsView extends ApiComponent<
         const self = this
         const showLogs = this.state.isAppBuilding || this.state.expandedLogs
         return (
-            <div className="deployment-active-section">
+            <div>
                 <div className="deployment-active-bar">
                     <div className="deployment-active-summary">
                         {this.props.children}
