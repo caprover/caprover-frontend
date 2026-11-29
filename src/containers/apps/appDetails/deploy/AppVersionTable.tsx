@@ -98,7 +98,7 @@ export default class AppVersionTable extends Component<{
                 render: (imageName?: string) =>
                     imageName ? (
                         <Tooltip title={imageName}>
-                            <code className="deployment-code deployment-table-image">
+                            <code className="deployment-table-image">
                                 {imageName}
                             </code>
                         </Tooltip>
@@ -142,7 +142,7 @@ export default class AppVersionTable extends Component<{
                             : gitHashOriginal
                     return (
                         <Tooltip title={gitHashOriginal}>
-                            <code className="deployment-code">{gitHash}</code>
+                            <code>{gitHash}</code>
                         </Tooltip>
                     )
                 },
@@ -174,7 +174,7 @@ export default class AppVersionTable extends Component<{
                     'apps.deploy_rollback_warning_body',
                     'Do you want to continue with rolling back your app to this image: '
                 )}
-                <code className="deployment-code">{imageName}</code>?
+                <code>{imageName}</code>?
             </span>
         )
         if (imageName.indexOf('/') > 0) {
@@ -194,7 +194,7 @@ export default class AppVersionTable extends Component<{
                         'apps.deploy_rollback_warning_body',
                         'Do you want to continue with rolling back your app to this image: '
                     )}
-                    <code className="deployment-code">{imageName}</code>?
+                    <code>{imageName}</code>?
                 </span>
             )
         }

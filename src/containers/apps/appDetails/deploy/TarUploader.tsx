@@ -106,9 +106,7 @@ export default class TarUploader extends ApiComponent<
                                 'apps.deploy_upload_instructions_must_contain',
                                 'Must contain this file:'
                             )}{' '}
-                            <code className="deployment-code">
-                                captain-definition
-                            </code>
+                            <code>captain-definition</code>
                         </p>
                     </Upload.Dragger>
                 </div>

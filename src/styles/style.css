@@ -696,12 +696,20 @@ code {
     font-family:
         'Noto Sans Mono', Menlo, Monaco, 'SFMono-Regular', Consolas,
         'Liberation Mono', Courier, monospace;
-    padding-left: 4px;
-    padding-right: 4px;
-    padding-top: 2px;
-    padding-bottom: 2px;
-    color: var(--ant-color-error-text);
+    font-size: calc(var(--ant-font-size, 14px) - 1px);
+    line-height: 1.4;
+    padding: 2px 6px;
     border-radius: 4px;
+    background: color-mix(
+        in srgb,
+        var(--ant-color-bg-container) 92%,
+        var(--ant-color-text) 8%
+    );
+    color: color-mix(
+        in srgb,
+        var(--ant-color-text) 88%,
+        var(--ant-color-bg-container) 12%
+    );
 }
 
 #main-content-layout {
@@ -885,8 +893,7 @@ hr {
     }
 }
 
-.deployment-tab,
-code.deployment-code {
+.deployment-tab {
     --deployment-card-bg: var(--ant-color-bg-container);
     --deployment-card-border: color-mix(
         in srgb,
@@ -920,16 +927,6 @@ code.deployment-code {
     --deployment-text-primary: var(--ant-color-text);
     --deployment-text-secondary: var(--ant-color-text-secondary);
     --deployment-icon-muted: var(--ant-color-text-secondary);
-    --deployment-code-bg: color-mix(
-        in srgb,
-        var(--ant-color-bg-container) 92%,
-        var(--ant-color-text) 8%
-    );
-    --deployment-code-text: color-mix(
-        in srgb,
-        var(--ant-color-text) 88%,
-        var(--ant-color-bg-container) 12%
-    );
     --deployment-status-active-bg: color-mix(
         in srgb,
         var(--ant-color-success) 14%,
@@ -1049,21 +1046,6 @@ html[data-caprover-dark='true'] .deployment-tab {
     color: var(--ant-color-primary);
 }
 
-.deployment-tab code,
-code.deployment-code {
-    display: inline-block;
-    font-family:
-        'Noto Sans Mono', Menlo, Monaco, 'SFMono-Regular', Consolas,
-        'Liberation Mono', Courier, monospace;
-    font-size: var(--deployment-font-size-body);
-    line-height: 1.4;
-    padding: 2px 6px;
-    border-radius: 4px;
-    background: var(--deployment-code-bg);
-    color: var(--deployment-code-text);
-    border: 0;
-}
-
 .deployment-active-section {
     min-width: 0;
 }
@@ -1104,6 +1086,7 @@ code.deployment-code {
 }
 
 .deployment-git-hash {
+    display: inline-block;
     max-width: 104px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1250,6 +1233,7 @@ code.deployment-code {
 }
 
 .deployment-table-image {
+    display: inline-block;
     max-width: 240px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1311,7 +1295,7 @@ code.deployment-code {
     align-items: center;
 }
 
-.deployment-settings-meta .deployment-code {
+.deployment-settings-meta code {
     max-width: 100%;
     overflow-wrap: anywhere;
 }

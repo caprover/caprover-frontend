@@ -56,9 +56,7 @@ const EMPTY_REPO: RepoInfo = {
     sshKey: '',
     repo: '',
 }
-const definitionFileName = (
-    <code className="deployment-code">captain-definition</code>
-)
+const definitionFileName = <code>captain-definition</code>
 
 type DeploymentProps = AppDetailsTabProps & { settingsNeedRefresh?: boolean }
 
@@ -262,9 +260,7 @@ export default class Deployment extends ApiComponent<
                                     'Active'
                                 )}
                             </span>
-                            <code className="deployment-code">
-                                {active.deployedImageName}
-                            </code>
+                            <code>{active.deployedImageName}</code>
                             {active.timeStamp && (
                                 <span className="deployment-meta-text">
                                     <Timestamp timestamp={active.timeStamp} />
@@ -272,7 +268,7 @@ export default class Deployment extends ApiComponent<
                             )}
                             {gitHash && (
                                 <Tooltip title={gitHash}>
-                                    <code className="deployment-code deployment-git-hash">
+                                    <code className="deployment-git-hash">
                                         {gitHash}
                                     </code>
                                 </Tooltip>
@@ -584,11 +580,7 @@ export default class Deployment extends ApiComponent<
                                     'Use CLI deploy command. This is the easiest method as it only requires a simple command like %s. Read more about it in the docs'
                                 ),
                                 ['%s'],
-                                [
-                                    <code className="deployment-code">
-                                        caprover deploy
-                                    </code>,
-                                ]
+                                [<code>caprover deploy</code>]
                             )}{' '}
                             <NewTabLink url="https://caprover.com/docs/get-started.html#step-4-deploy-the-test-app">
                                 {localize('apps.link_see_here', '(here)')}
@@ -600,11 +592,7 @@ export default class Deployment extends ApiComponent<
                                     "If you're using CI/CD to run %s and you do not wish to use your password, you can use app-specific tokens"
                                 ),
                                 ['%s'],
-                                [
-                                    <code className="deployment-code">
-                                        caprover deploy
-                                    </code>,
-                                ]
+                                [<code>caprover deploy</code>]
                             )}{' '}
                             <NewTabLink url="https://caprover.com/docs/ci-cd-integration.html#app-tokens">
                                 {localize('apps.link_see_here', '(here)')}
@@ -699,9 +687,7 @@ export default class Deployment extends ApiComponent<
                             </span>
                         </div>
                         <div className="deployment-settings-meta">
-                            <code className="deployment-code">
-                                {savedPath || './captain-definition'}
-                            </code>
+                            <code>{savedPath || './captain-definition'}</code>
                         </div>
                     </div>
                     <div className="deployment-settings-actions">
