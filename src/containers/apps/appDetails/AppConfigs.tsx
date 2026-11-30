@@ -1,5 +1,15 @@
 import { EditFilled, EditOutlined, InfoCircleOutlined } from '@ant-design/icons'
-import { Alert, Button, Col, Input, Row, Switch, Tag, Tooltip } from 'antd'
+import {
+    Alert,
+    Button,
+    Card,
+    Col,
+    Input,
+    Row,
+    Switch,
+    Tag,
+    Tooltip,
+} from 'antd'
 import { Component, Fragment } from 'react'
 import { IHashMapGeneric } from '../../../models/IHashMapGeneric'
 import { localize } from '../../../utils/Language'
@@ -275,11 +285,12 @@ export default class AppConfigs extends Component<
             return (
                 <div key={`${index}`}>
                     <Row
+                        gutter={[12, 8]}
                         style={{
                             paddingBottom: otherApps.length ? 4 : 12,
                         }}
                     >
-                        <Col span={8}>
+                        <Col xs={24} md={8}>
                             <Input
                                 addonBefore={localize(
                                     'apps.app_config_vol_path',
@@ -305,8 +316,8 @@ export default class AppConfigs extends Component<
                             />
                         </Col>
                         <Col
-                            style={{ paddingLeft: 12 }}
-                            span={8}
+                            xs={24}
+                            md={8}
                             className={value.hostPath ? 'hide-on-demand' : ''}
                         >
                             <Input
@@ -334,8 +345,8 @@ export default class AppConfigs extends Component<
                         </Col>
 
                         <Col
-                            style={{ paddingLeft: 12 }}
-                            span={8}
+                            xs={24}
+                            md={8}
                             className={!value.hostPath ? 'hide-on-demand' : ''}
                         >
                             <Tooltip
@@ -368,7 +379,7 @@ export default class AppConfigs extends Component<
                                 />
                             </Tooltip>
                         </Col>
-                        <Col style={{ paddingLeft: 12 }} span={8}>
+                        <Col xs={24} md={8}>
                             <Button
                                 type="dashed"
                                 onClick={() => {
@@ -534,7 +545,7 @@ export default class AppConfigs extends Component<
         const self = this
         const app = this.props.apiData!.appDefinition
         return (
-            <div>
+            <Card>
                 <Row align="middle" justify="space-between">
                     <Col>
                         <h4>
@@ -795,7 +806,7 @@ export default class AppConfigs extends Component<
                         height: 36,
                     }}
                 />
-            </div>
+            </Card>
         )
     }
     createTagsValues() {

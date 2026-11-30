@@ -8,7 +8,7 @@ export default function createModernTheme(isDarkMode: boolean): ThemeConfig {
                 "'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
             colorPrimary: isDarkMode ? '#785de0' : '#6952d9',
             colorLink: isDarkMode ? '#b4a5ff' : '#6952d9',
-            colorBgLayout: isDarkMode ? '#101012' : '#fafafa',
+            colorBgLayout: isDarkMode ? '#101012' : '#f5f5f7',
             colorBgContainer: isDarkMode ? '#171719' : '#ffffff',
             colorBgElevated: isDarkMode ? '#202023' : '#ffffff',
             colorText: isDarkMode ? '#fafafa' : '#18181b',
