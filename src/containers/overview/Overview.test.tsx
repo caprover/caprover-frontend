@@ -123,6 +123,47 @@ it('selects five timestamped deployment events globally, including repeated apps
     expect(JSON.stringify(apps)).toBe(original)
 })
 
+it('renders deployment outcomes without treating a running build as a failure', async () => {
+    jest.spyOn(ApiManager.prototype, 'getAllApps').mockResolvedValue({
+        appDefinitions: [
+            {
+                ...app('api', [
+                    version(1, 20),
+                    version(2, 21),
+                    { ...version(3, 22), deployedImageName: undefined },
+                    { ...version(4, 23), deployedImageName: undefined },
+                ]),
+                isAppBuilding: true,
+            },
+        ],
+        rootDomain: 'example.com',
+        captainSubDomain: 'captain',
+        defaultNginxConfig: '',
+    })
+    showOverview()
+
+    const heading = await screen.findByText('Recent Deployments')
+    expect(heading.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
+    expect(screen.getByText('Current Version')).toHaveClass(
+        'status-pill-success'
+    )
+    expect(screen.getByText('Image available')).toHaveClass(
+        'status-pill-neutral'
+    )
+    expect(screen.getByText('Failed deploy')).toHaveClass('status-pill-error')
+    expect(screen.getByText('Build in progress')).toHaveClass(
+        'status-pill-info'
+    )
+    expect(screen.getByText('ready / active')).toHaveClass(
+        'status-pill-success'
+    )
+    const buildRow = screen.getByText('Build in progress').closest('li')!
+    expect(within(buildRow).getByRole('link', { name: 'api' })).toHaveAttribute(
+        'href',
+        '/apps/details/api'
+    )
+})
+
 it('preserves node/version sections when the app-list request fails and retries successfully', async () => {
     jest.spyOn(ApiManager.prototype, 'getAllApps').mockRejectedValueOnce(
         new Error('Unavailable')

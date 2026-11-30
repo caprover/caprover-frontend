@@ -27,6 +27,8 @@ import Toaster from '../../../../utils/Toaster'
 import Utils from '../../../../utils/Utils'
 import ApiComponent from '../../../global/ApiComponent'
 import NewTabLink from '../../../global/NewTabLink'
+import CardHeading from '../../../global/CardHeading'
+import StatusPill from '../../../global/StatusPill'
 import Timestamp from '../../../global/Timestamp'
 import { IAppDef, IAppVersion, RepoInfo } from '../../AppDefinition'
 import { AppDetailsTabProps } from '../AppDetails'
@@ -188,20 +190,14 @@ export default class Deployment extends ApiComponent<
             <Card
                 className="deployment-history-card"
                 title={
-                    <div className="deployment-card-heading">
-                        <History
-                            size={16}
-                            strokeWidth={1.9}
-                            className="deployment-icon-primary"
-                            aria-hidden="true"
-                        />
+                    <CardHeading icon={History}>
                         <h3>
                             {localize(
                                 'apps.deploy_history',
                                 'Deployment history'
                             )}
                         </h3>
-                    </div>
+                    </CardHeading>
                 }
                 extra={
                     <Button
@@ -245,16 +241,12 @@ export default class Deployment extends ApiComponent<
                                 {localize('apps.deploy_version', 'Version')}{' '}
                                 {deployedVersion}
                             </span>
-                            <span className="status-pill status-pill-success">
-                                <span
-                                    className="status-pill-dot"
-                                    aria-hidden="true"
-                                />
+                            <StatusPill tone="success">
                                 {localize(
                                     'apps.deploy_status_active',
                                     'Active'
                                 )}
-                            </span>
+                            </StatusPill>
                             <code>{active.deployedImageName}</code>
                             {active.timeStamp && (
                                 <span className="muted-description">
@@ -372,7 +364,7 @@ export default class Deployment extends ApiComponent<
                             <GitBranch
                                 size={15}
                                 strokeWidth={1.85}
-                                className="deployment-icon-muted"
+                                className="card-heading-icon"
                                 aria-hidden="true"
                             />
                             <span>{gitLabel}</span>
@@ -522,7 +514,7 @@ export default class Deployment extends ApiComponent<
                             <SquareTerminal
                                 size={15}
                                 strokeWidth={1.85}
-                                className="deployment-icon-muted"
+                                className="card-heading-icon"
                                 aria-hidden="true"
                             />
                             <span>{cliLabel}</span>
@@ -670,7 +662,7 @@ export default class Deployment extends ApiComponent<
                             <FileText
                                 size={15}
                                 strokeWidth={1.85}
-                                className="deployment-icon-muted"
+                                className="card-heading-icon"
                                 aria-hidden="true"
                             />
                             <span>{pathHeading}</span>
@@ -781,20 +773,14 @@ export default class Deployment extends ApiComponent<
                     }
                 >
                     <div>
-                        <div className="deployment-card-heading">
-                            <Box
-                                size={16}
-                                strokeWidth={1.85}
-                                className="deployment-icon-muted"
-                                aria-hidden="true"
-                            />
+                        <CardHeading icon={Box}>
                             <h3 id="deployment-manual-title">
                                 {localize(
                                     'apps.deploy_new_version',
                                     'Deploy a new version'
                                 )}
                             </h3>
-                        </div>
+                        </CardHeading>
                         <p
                             id="deployment-manual-description"
                             className="deployment-manual-description muted-description"
@@ -924,20 +910,14 @@ export default class Deployment extends ApiComponent<
                 <Card
                     className="deployment-settings-card"
                     title={
-                        <div className="deployment-card-heading">
-                            <Settings
-                                size={16}
-                                strokeWidth={1.85}
-                                className="deployment-icon-muted"
-                                aria-hidden="true"
-                            />
+                        <CardHeading icon={Settings}>
                             <h3>
                                 {localize(
                                     'apps.deploy_settings',
                                     'Deployment settings'
                                 )}
                             </h3>
-                        </div>
+                        </CardHeading>
                     }
                 >
                     {this.props.settingsNeedRefresh && (

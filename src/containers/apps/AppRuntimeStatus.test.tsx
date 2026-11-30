@@ -76,7 +76,7 @@ function renderStatus(
     )
 }
 
-it('shows healthy instance counts as clickable tags', () => {
+it('shows healthy instance counts as pills inside the runtime button', () => {
     const runtime = {
         ...createRuntime(),
         runningInstances: 3,
@@ -88,7 +88,7 @@ it('shows healthy instance counts as clickable tags', () => {
         name: 'website, Healthy, 3/3 running',
     })
     expect(countButton).toHaveTextContent('3')
-    expect(countButton.querySelector('.ant-tag-success')).toBeTruthy()
+    expect(countButton.querySelector('.status-pill-success')).toBeTruthy()
     expect(container.querySelector('.ant-badge-status-dot')).toBeNull()
 
     fireEvent.click(countButton)
@@ -108,7 +108,7 @@ it('shows a red running/desired count when instances are missing', () => {
         name: 'website, Needs attention, 1/3 running',
     })
     expect(countButton).toHaveTextContent('1/3')
-    expect(countButton.querySelector('.ant-tag-error')).toBeTruthy()
+    expect(countButton.querySelector('.status-pill-error')).toBeTruthy()
 })
 
 it('shows zero for stopped apps and the actual count when overprovisioned', () => {
@@ -123,7 +123,7 @@ it('shows zero for stopped apps and the actual count when overprovisioned', () =
         name: 'website, Stopped, 0/0 running',
     })
     expect(stoppedButton).toHaveTextContent('0')
-    expect(stoppedButton.querySelector('.ant-tag-default')).toBeTruthy()
+    expect(stoppedButton.querySelector('.status-pill-neutral')).toBeTruthy()
 
     rerender(
         <MemoryRouter>
@@ -144,7 +144,9 @@ it('shows zero for stopped apps and the actual count when overprovisioned', () =
         name: 'website, Healthy, 2/1 running',
     })
     expect(overprovisionedButton).toHaveTextContent('2/1')
-    expect(overprovisionedButton.querySelector('.ant-tag-success')).toBeTruthy()
+    expect(
+        overprovisionedButton.querySelector('.status-pill-success')
+    ).toBeTruthy()
 })
 
 it('keeps the configured count visible while runtime data loads', () => {
@@ -168,7 +170,7 @@ it('shows a neutral unknown count when runtime data is unavailable', () => {
         name: 'website, Runtime status unavailable',
     })
     expect(countButton).toHaveTextContent('–')
-    expect(countButton.querySelector('.ant-tag-default')).toBeTruthy()
+    expect(countButton.querySelector('.status-pill-neutral')).toBeTruthy()
 
     fireEvent.click(countButton)
     expect(screen.getByRole('dialog')).toBeInTheDocument()
@@ -331,7 +333,7 @@ it('marks every Docker transition state as processing', () => {
         })
     )
 
-    expect(document.querySelectorAll('.ant-tag-processing')).toHaveLength(4)
+    expect(document.querySelectorAll('.status-pill-info')).toHaveLength(4)
 })
 
 it('labels the remove state and preserves unknown task states', () => {

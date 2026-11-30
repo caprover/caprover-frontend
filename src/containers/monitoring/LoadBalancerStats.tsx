@@ -1,9 +1,11 @@
 import * as Icons from '@ant-design/icons'
 import { Card, Col, Row, Tooltip } from 'antd'
+import { Network } from 'lucide-react'
 import { Component, ReactNode } from 'react'
 import { localize } from '../../utils/Language'
 import Toaster from '../../utils/Toaster'
 import ApiComponent from '../global/ApiComponent'
+import CardHeading from '../global/CardHeading'
 import CenteredSpinner from '../global/CenteredSpinner'
 import ErrorRetry from '../global/ErrorRetry'
 
@@ -92,10 +94,14 @@ export default class LoadBalancerStats extends ApiComponent<
                 <Row justify="center">
                     <Col xs={{ span: 24 }}>
                         <Card
-                            title={localize(
-                                'load_balancer_stats.title',
-                                'Load Balancer Stats'
-                            )}
+                            title={
+                                <CardHeading icon={Network}>
+                                    {localize(
+                                        'load_balancer_stats.title',
+                                        'Load Balancer Stats'
+                                    )}
+                                </CardHeading>
+                            }
                         >
                             <Row gutter={[16, 16]} justify="center">
                                 <Col xs={{ span: 12 }} lg={{ span: 6 }}>

@@ -1,6 +1,8 @@
 import { Card, Col, Row } from 'antd'
+import { Boxes, Server } from 'lucide-react'
 import { Component } from 'react'
 import { localize } from '../../utils/Language'
+import CardHeading from '../global/CardHeading'
 import DockerRegistries from './DockerRegistries'
 import Nodes from './Nodes'
 
@@ -11,10 +13,14 @@ export default class Cluster extends Component {
                 <Row justify="center">
                     <Col lg={{ span: 20 }} xs={{ span: 23 }}>
                         <Card
-                            title={localize(
-                                'cluster.nodes_section_title',
-                                'Nodes'
-                            )}
+                            title={
+                                <CardHeading icon={Server}>
+                                    {localize(
+                                        'cluster.nodes_section_title',
+                                        'Nodes'
+                                    )}
+                                </CardHeading>
+                            }
                         >
                             <Nodes />
                         </Card>
@@ -25,10 +31,14 @@ export default class Cluster extends Component {
                     <Col lg={{ span: 20 }} xs={{ span: 23 }}>
                         <Card
                             id="docker-registries"
-                            title={localize(
-                                'cluster.docker_registries',
-                                'Docker Registries'
-                            )}
+                            title={
+                                <CardHeading icon={Boxes}>
+                                    {localize(
+                                        'cluster.docker_registries',
+                                        'Docker Registries'
+                                    )}
+                                </CardHeading>
+                            }
                         >
                             <DockerRegistries />
                         </Card>

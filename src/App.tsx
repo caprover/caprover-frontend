@@ -147,6 +147,7 @@ function App() {
                     <CapRoverThemeContext.Provider
                         value={{
                             currentTheme: currTheme,
+                            configuredTokens: themeToUse.token,
                             setCapRoverThemeContext: (value) => {
                                 setTheme(value)
                             },

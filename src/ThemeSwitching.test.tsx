@@ -2,6 +2,7 @@ import '@testing-library/jest-dom'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { useContext } from 'react'
 import App from './App'
+import StatusPill from './containers/global/StatusPill'
 import CapRoverThemeContext from './contexts/CapRoverThemeContext'
 import DarkModeContext from './contexts/DarkModeContext'
 import CapRoverTheme from './styles/theme/CapRoverTheme'
@@ -9,13 +10,18 @@ import { ThemeProvider } from './styles/theme/ThemeProvider'
 
 const mockThemeA: CapRoverTheme = {
     name: 'Fixture A',
-    content: '{ token: { colorPrimary: "#116644" } }',
+    content: `{ token: {
+        colorPrimary: "#116644",
+        colorWarningBg: "#4b2700",
+        colorWarningText: isDarkMode ? undefined : "#ffffff"
+    } }`,
     headEmbed:
         '<style data-theme-test="a">.theme-probe { color: green; }</style><link data-theme-test="font-a" rel="stylesheet" href="/theme-test.css">',
 }
 const mockThemeB: CapRoverTheme = {
     name: ' Fixture   B ',
-    content: '{ token: { colorPrimary: "#664411" } }',
+    content:
+        '{ token: { colorPrimary: "#664411", colorWarningText: "#ffffff" } }',
     headEmbed:
         '<style data-theme-test="b">.theme-probe { color: brown; }</style><meta data-theme-test="meta-b" name="theme-color" content="#664411">',
 }
@@ -32,6 +38,7 @@ function MockThemeControls() {
     const { isDarkMode, setIsDarkMode } = useContext(DarkModeContext)
     return (
         <div>
+            <StatusPill tone="warning">Warning</StatusPill>
             <button onClick={() => setCapRoverThemeContext(mockThemeA)}>
                 Use A
             </button>
@@ -181,4 +188,20 @@ it('updates an edited theme, preserves head elements across mode changes, and cl
     ).not.toBeInTheDocument()
     expect(document.documentElement).not.toHaveAttribute('data-caprover-theme')
     expect(document.documentElement).not.toHaveAttribute('data-caprover-dark')
+})
+
+it('uses an explicit status color pair only when both tokens are configured', async () => {
+    render(<App />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Use A' }))
+    const warning = screen.getByText('Warning')
+    expect(warning).toHaveClass('status-pill-theme-pair')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Toggle test mode' }))
+    expect(warning).not.toHaveClass('status-pill-theme-pair')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Use B' }))
+    expect(warning).not.toHaveClass('status-pill-theme-pair')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Use Default' }))
+    expect(warning).not.toHaveClass('status-pill-theme-pair')
 })
