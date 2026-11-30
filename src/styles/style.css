@@ -1004,10 +1004,10 @@ html[data-caprover-dark='true'] {
 
 .deployment-card-heading h3 {
     margin: 0;
-    font-size: var(--ant-font-size-lg, 16px);
-    font-weight: var(--caprover-heading-weight, 600);
+    font-size: calc(var(--ant-font-size, 14px) + 1px);
+    font-weight: var(--caprover-heading-weight, 550);
     line-height: 1.4;
-    letter-spacing: var(--caprover-heading-tracking, -0.02em);
+    letter-spacing: var(--caprover-heading-tracking, -0.025em);
 }
 
 .deployment-icon-muted {
