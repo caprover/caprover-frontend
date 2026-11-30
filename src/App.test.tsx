@@ -60,7 +60,7 @@ it('does not generate more than 256 chars', () => {
 
 it('generates zero characters', () => {
     expect(
-        Utils.replaceAllGenRandomForOneClickApp('$cap_gen_random_hex(0)')
+        Utils.replaceAllGenRandomForOneClickApp('$$cap_gen_random_hex(0)')
     ).toBe('')
 })
 
@@ -83,7 +83,7 @@ it('uses Web Crypto and preserves the hexadecimal character set', () => {
 
     try {
         expect(
-            Utils.replaceAllGenRandomForOneClickApp('$cap_gen_random_hex(16)')
+            Utils.replaceAllGenRandomForOneClickApp('$$cap_gen_random_hex(16)')
         ).toBe('0123456789abcdef')
         expect(randomSpy).toHaveBeenCalledTimes(16)
     } finally {
