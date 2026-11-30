@@ -958,6 +958,10 @@ html[data-caprover-dark='true'] {
     }
 }
 
+.ant-tag.status-pill.status-pill-theme-pair {
+    color: var(--status-pill-text);
+}
+
 .card-heading {
     display: flex;
     align-items: center;
