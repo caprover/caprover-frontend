@@ -1,5 +1,5 @@
 import { InboxOutlined } from '@ant-design/icons'
-import { Button, Col, message, Row, Upload } from 'antd'
+import { Button, Flex, message, Upload } from 'antd'
 import { UploadChangeParam, UploadFile } from 'antd/lib/upload/interface'
 import { localize } from '../../../../utils/Language'
 import Toaster from '../../../../utils/Toaster'
@@ -76,58 +76,52 @@ export default class TarUploader extends ApiComponent<
 
     render() {
         return (
-            <div>
-                <Row justify="center">
-                    <Col xs={{ span: 24 }} lg={{ span: 12 }}>
-                        <Upload.Dragger
-                            name="files"
-                            accept="*/*"
-                            multiple={false}
-                            fileList={
-                                this.state.fileToBeUploaded
-                                    ? [this.state.fileToBeUploaded]
-                                    : undefined
-                            }
-                            listType="text"
-                            onChange={this.handleChange}
-                            beforeUpload={this.beforeUpload}
-                            action="//" // this is unused as beforeUpload always returns false
-                        >
-                            <p className="ant-upload-drag-icon">
-                                <InboxOutlined />
-                            </p>
-                            <p className="ant-upload-text">
-                                {localize(
-                                    'apps.deploy_upload_instructions',
-                                    'Click or drag TAR file to this area to upload'
-                                )}
-                            </p>
-                            <p className="ant-upload-hint">
-                                {localize(
-                                    'apps.deploy_upload_instructions_must_contain',
-                                    'Must contain this file:'
-                                )}{' '}
-                                <code>captain-definition</code>
-                            </p>
-                        </Upload.Dragger>
-                    </Col>
-                </Row>
-
-                <Row justify="center">
-                    <Button
-                        style={{ marginTop: 40 }}
-                        disabled={!this.state.fileToBeUploaded}
-                        onClick={() => this.startUploadAndDeploy()}
-                        type="primary"
-                        size="large"
+            <Flex vertical align="start" gap={12}>
+                <div style={{ width: '100%' }}>
+                    <Upload.Dragger
+                        name="files"
+                        accept="*/*"
+                        multiple={false}
+                        fileList={
+                            this.state.fileToBeUploaded
+                                ? [this.state.fileToBeUploaded]
+                                : undefined
+                        }
+                        listType="text"
+                        onChange={this.handleChange}
+                        beforeUpload={this.beforeUpload}
+                        action="//" // this is unused as beforeUpload always returns false
                     >
-                        {localize(
-                            'apps.deploy_upload_app_button',
-                            'Upload & Deploy'
-                        )}
-                    </Button>
-                </Row>
-            </div>
+                        <p className="ant-upload-drag-icon">
+                            <InboxOutlined />
+                        </p>
+                        <p className="ant-upload-text">
+                            {localize(
+                                'apps.deploy_upload_instructions',
+                                'Click or drag TAR file to this area to upload'
+                            )}
+                        </p>
+                        <p className="ant-upload-hint">
+                            {localize(
+                                'apps.deploy_upload_instructions_must_contain',
+                                'Must contain this file:'
+                            )}{' '}
+                            <code>captain-definition</code>
+                        </p>
+                    </Upload.Dragger>
+                </div>
+
+                <Button
+                    disabled={!this.state.fileToBeUploaded}
+                    onClick={() => this.startUploadAndDeploy()}
+                    type="primary"
+                >
+                    {localize(
+                        'apps.deploy_upload_app_button',
+                        'Upload & Deploy'
+                    )}
+                </Button>
+            </Flex>
         )
     }
 }
