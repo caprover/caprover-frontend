@@ -227,7 +227,7 @@ it('shows degraded tasks and the latest failure', () => {
     expect(screen.getByText('Needs attention')).toBeInTheDocument()
     expect(screen.getByText('Instance 2')).toBeInTheDocument()
     expect(screen.getByText('Latest failure')).toBeInTheDocument()
-    expect(screen.getByText('starting')).toBeInTheDocument()
+    expect(screen.getByText('Starting')).toBeInTheDocument()
     expect(screen.getByText(/task: non-zero exit/)).toBeInTheDocument()
 })
 
@@ -281,7 +281,7 @@ it('describes the current transition before an older failure', async () => {
     )
 
     await waitFor(() => {
-        expect(screen.getByText(/starting .* ago/)).toBeInTheDocument()
+        expect(screen.getByText(/Starting .* ago/)).toBeInTheDocument()
     })
     expect(screen.queryByText(/Latest failure:/)).not.toBeInTheDocument()
 })
@@ -332,6 +332,24 @@ it('marks every Docker transition state as processing', () => {
     )
 
     expect(document.querySelectorAll('.ant-tag-processing')).toHaveLength(4)
+})
+
+it('labels the remove state and preserves unknown task states', () => {
+    const runtime = createRuntime()
+    runtime.currentTasks = [
+        createTask(CapRoverModels.TaskState.Remove),
+        { ...createTask('FutureState' as CapRoverModels.TaskState), slot: 2 },
+    ]
+    renderStatus(runtime)
+
+    fireEvent.click(
+        screen.getByRole('button', {
+            name: 'website, Healthy, 1/1 running',
+        })
+    )
+
+    expect(screen.getByText('Removing')).toBeInTheDocument()
+    expect(screen.getByText('FutureState')).toBeInTheDocument()
 })
 
 it('shows bounded history from the app details response', () => {
