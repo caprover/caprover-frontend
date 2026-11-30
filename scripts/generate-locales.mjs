@@ -67,13 +67,7 @@ async function generate() {
     const files = (await fs.readdir(localsPath)).filter((p) =>
         p.endsWith('.json')
     )
-    const existingEnglish = JSON.parse(await fs.readFile(englishPath, 'utf8'))
-    // AppRuntimeStatus builds task-state keys from the API's TaskState enum.
-    const enUSMessages = Object.fromEntries(
-        Object.entries(existingEnglish).filter(([key]) =>
-            key.startsWith('app_runtime.state_')
-        )
-    )
+    const enUSMessages = {}
     for (const iterator of sourceCode) {
         const messages = await getMessages(iterator)
         messages.forEach(([key, message]) => {
