@@ -85,10 +85,10 @@ export default {
         let result = ''
         const characters = '0123456789abcdef'
         const charactersLength = characters.length
+        const randomByte = new Uint8Array(1)
         for (let i = 0; i < length; i++) {
-            result += characters.charAt(
-                Math.floor(Math.random() * charactersLength)
-            )
+            window.crypto.getRandomValues(randomByte)
+            result += characters.charAt(randomByte[0] % charactersLength)
         }
         return result
     },
