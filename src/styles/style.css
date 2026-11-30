@@ -348,7 +348,7 @@ body {
 .app-runtime-instances.ant-btn {
     padding-inline: 6px;
 }
-.app-runtime-instances .status-pill {
+.app-runtime-instances .ant-tag.status-pill {
     justify-content: center;
     min-width: 22px;
     padding-inline: 6px;
@@ -901,28 +901,18 @@ html[data-caprover-dark='true'] {
     color-scheme: dark;
 }
 
-.status-pill {
-    --status-pill-accent: var(--ant-color-primary);
-    --status-pill-accent-text: var(--ant-color-text-secondary);
+.ant-tag.status-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    margin-inline-end: 0;
     padding: 2px 10px;
-    border-radius: 999px;
+    border: 0;
+    border-radius: var(--caprover-control-radius, 999px);
     font-size: var(--ant-font-size-sm, 12px);
     font-weight: 500;
-    line-height: 18px;
+    line-height: 1.5;
     white-space: nowrap;
-    background: color-mix(
-        in srgb,
-        var(--status-pill-accent) 12%,
-        var(--ant-color-bg-container)
-    );
-    color: color-mix(
-        in srgb,
-        var(--status-pill-accent-text) 36%,
-        var(--ant-color-text)
-    );
 }
 
 .status-pill-dot {
@@ -934,47 +924,62 @@ html[data-caprover-dark='true'] {
 }
 
 .status-pill-success {
-    --status-pill-accent: var(--ant-color-success);
-    --status-pill-accent-text: var(--ant-color-success-text);
+    --status-pill-bg: var(--ant-color-success-bg);
+    --status-pill-text: var(--ant-color-success-text);
 }
 
 .status-pill-error {
-    --status-pill-accent: var(--ant-color-error);
-    --status-pill-accent-text: var(--ant-color-error-text);
-}
-
-.status-pill-neutral {
-    background: color-mix(
-        in srgb,
-        var(--ant-color-primary) 9%,
-        var(--ant-color-bg-container)
-    );
+    --status-pill-bg: var(--ant-color-error-bg);
+    --status-pill-text: var(--ant-color-error-text);
 }
 
 .status-pill-warning {
-    --status-pill-accent: var(--ant-color-warning);
-    --status-pill-accent-text: var(--ant-color-warning-text);
+    --status-pill-bg: var(--ant-color-warning-bg);
+    --status-pill-text: var(--ant-color-warning-text);
 }
 
 .status-pill-info {
-    --status-pill-accent: var(--ant-color-info);
-    --status-pill-accent-text: var(--ant-color-info-text);
+    --status-pill-bg: var(--ant-color-info-bg);
+    --status-pill-text: var(--ant-color-info-text);
+}
+
+.ant-tag.status-pill:not(.status-pill-neutral) {
+    background: var(--status-pill-bg);
+    color: var(--ant-color-text);
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+    .ant-tag.status-pill:not(.status-pill-neutral) {
+        color: color-mix(
+            in srgb,
+            var(--status-pill-text) 36%,
+            var(--ant-color-text)
+        );
+    }
 }
 
 .card-heading {
     display: flex;
     align-items: center;
     gap: 8px;
+    min-width: 0;
     white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .card-heading-icon {
     flex-shrink: 0;
-    color: color-mix(
-        in srgb,
-        var(--ant-color-text-secondary) 72%,
-        var(--ant-color-text)
-    );
+    color: var(--ant-color-text);
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+    .card-heading-icon {
+        color: color-mix(
+            in srgb,
+            var(--ant-color-text-secondary) 72%,
+            var(--ant-color-text)
+        );
+    }
 }
 
 .deployment-tab {
@@ -998,7 +1003,25 @@ html[data-caprover-dark='true'] {
 }
 
 .deployment-history-card > .ant-card-head {
-    background: var(--ant-color-primary-bg);
+    background: var(--ant-color-bg-container);
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+    .deployment-history-card > .ant-card-head {
+        background: color-mix(
+            in srgb,
+            var(--ant-color-primary-bg) 60%,
+            var(--ant-color-bg-container)
+        );
+    }
+
+    .deployment-history-card > .ant-card-head .card-heading-icon {
+        color: color-mix(
+            in srgb,
+            var(--ant-color-primary-text) 60%,
+            var(--ant-color-text)
+        );
+    }
 }
 
 .deployment-settings-card > .ant-card-head {
@@ -1016,14 +1039,6 @@ html[data-caprover-dark='true'] {
     font-weight: var(--caprover-heading-weight, 550);
     line-height: 1.4;
     letter-spacing: var(--caprover-heading-tracking, -0.025em);
-}
-
-.deployment-history-card > .ant-card-head .card-heading-icon {
-    color: color-mix(
-        in srgb,
-        var(--ant-color-primary-text) 60%,
-        var(--ant-color-text)
-    );
 }
 
 .deployment-active-bar {

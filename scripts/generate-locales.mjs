@@ -9,10 +9,8 @@ import prettier from 'prettier'
 const __dirname = path.dirname(new URL(import.meta.url).pathname)
 const ProjectSourceRoot = path.resolve(__dirname, '..')
 
-async function formatJSON(jsonContent) {
-    const prettierConfig = JSON.parse(
-        await fs.readFile(path.resolve(ProjectSourceRoot, '.prettierrc.json'))
-    )
+async function formatJSON(jsonContent, file) {
+    const prettierConfig = await prettier.resolveConfig(file)
     return prettier.format(JSON.stringify(jsonContent), {
         ...prettierConfig,
         parser: 'json',
@@ -41,13 +39,13 @@ async function getMessages(filePath) {
                         types.isIdentifier(callee) &&
                         callee.name === 'localize'
                     ) {
-                        const args = node.arguments.map((o) => {
-                            if (types.isStringLiteral(o)) {
-                                return o.value
-                            }
-                        })
-                        const [key, message] = args
-                        result.push([key, message])
+                        const [key, message] = node.arguments
+                        if (
+                            types.isStringLiteral(key) &&
+                            types.isStringLiteral(message)
+                        ) {
+                            result.push([key.value, message.value])
+                        }
                     }
                 }
             },
@@ -65,6 +63,7 @@ async function generate() {
         cwd: resolve(ProjectSourceRoot, 'src'),
     })
     const localsPath = resolve(ProjectSourceRoot, 'src/locales')
+    const englishPath = path.resolve(localsPath, 'en-US.json')
     const files = (await fs.readdir(localsPath)).filter((p) =>
         p.endsWith('.json')
     )
@@ -96,7 +95,7 @@ async function generate() {
             sortedKeys.forEach((key) => {
                 result[key] = messages[key] || ''
             })
-            await fs.writeFile(file, await formatJSON(result))
+            await fs.writeFile(file, await formatJSON(result, file))
         })
 
     const sortedData = {}
@@ -104,10 +103,7 @@ async function generate() {
         sortedData[key] = enUSMessages[key]
     })
 
-    await fs.writeFile(
-        path.resolve(localsPath, 'en-US.json'),
-        await formatJSON(sortedData)
-    )
+    await fs.writeFile(englishPath, await formatJSON(sortedData, englishPath))
 }
 
 generate()

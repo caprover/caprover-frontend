@@ -18,7 +18,7 @@ class CurrentNodes extends ApiComponent<
     },
     {
         isLoading: boolean
-        apiData: any
+        apiData: { nodes: CapRoverModels.ServerDockerInfo[] } | undefined
     }
 > {
     constructor(props: any) {
@@ -73,8 +73,7 @@ class CurrentNodes extends ApiComponent<
     }
 
     createNodes() {
-        const nodes: CapRoverModels.ServerDockerInfo[] =
-            this.state.apiData.nodes || []
+        const nodes = this.state.apiData?.nodes || []
 
         return nodes.map((node) => {
             return (
@@ -219,7 +218,7 @@ class CurrentNodes extends ApiComponent<
             return <ErrorRetry />
         }
 
-        const nodes: any[] = this.state.apiData.nodes || []
+        const nodes = this.state.apiData.nodes || []
         let leaderIp = ''
         try {
             leaderIp = nodes.filter((n) => n.isLeader)[0].ip

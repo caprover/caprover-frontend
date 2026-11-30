@@ -105,7 +105,40 @@ function getStatusLabel(
 }
 
 function getTaskStateLabel(state: CapRoverModels.TaskState): string {
-    return localize(`app_runtime.state_${state.toLowerCase()}`, state)
+    switch (state.toLowerCase()) {
+        case CapRoverModels.TaskState.New:
+            return localize('app_runtime.state_new', 'New')
+        case CapRoverModels.TaskState.Allocated:
+            return localize('app_runtime.state_allocated', 'Allocated')
+        case CapRoverModels.TaskState.Pending:
+            return localize('app_runtime.state_pending', 'Pending')
+        case CapRoverModels.TaskState.Assigned:
+            return localize('app_runtime.state_assigned', 'Assigned')
+        case CapRoverModels.TaskState.Accepted:
+            return localize('app_runtime.state_accepted', 'Accepted')
+        case CapRoverModels.TaskState.Ready:
+            return localize('app_runtime.state_ready', 'Ready')
+        case CapRoverModels.TaskState.Preparing:
+            return localize('app_runtime.state_preparing', 'Preparing')
+        case CapRoverModels.TaskState.Starting:
+            return localize('app_runtime.state_starting', 'Starting')
+        case CapRoverModels.TaskState.Running:
+            return localize('app_runtime.state_running', 'Running')
+        case CapRoverModels.TaskState.Complete:
+            return localize('app_runtime.state_complete', 'Complete')
+        case CapRoverModels.TaskState.Shutdown:
+            return localize('app_runtime.state_shutdown', 'Shutdown')
+        case CapRoverModels.TaskState.Failed:
+            return localize('app_runtime.state_failed', 'Failed')
+        case CapRoverModels.TaskState.Rejected:
+            return localize('app_runtime.state_rejected', 'Rejected')
+        case CapRoverModels.TaskState.Orphaned:
+            return localize('app_runtime.state_orphaned', 'Orphaned')
+        case CapRoverModels.TaskState.Remove:
+            return localize('app_runtime.state_remove', 'Removing')
+        default:
+            return state
+    }
 }
 
 function getStateDuration(task: CapRoverModels.RuntimeTask): string {

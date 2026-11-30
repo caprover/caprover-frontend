@@ -97,6 +97,12 @@ such as `.workspace-header` and `.workspace-layout` under the same theme
 attribute. Use semantic color variables for light/dark adaptation and keep
 text, warning messages, and keyboard focus indicators readable.
 
+Dashboard status labels use `.status-pill` and the tone classes
+`.status-pill-neutral`, `.status-pill-success`, `.status-pill-error`,
+`.status-pill-warning`, and `.status-pill-info`. Neutral pills inherit
+Ant Design's Tag colors. Card headings and their icons use `.card-heading`
+and `.card-heading-icon`. These selectors also cover Deployment.
+
 CapRover's fronted supports dark and light modes. It is based on `antd` colour schemes. Therefore, all used `antd` components within the project support both modes by default. However if we implement a custom component or want to change some global colors some steps needs to be considered.
 
 ### Implement Dark Mode in custom component
