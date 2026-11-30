@@ -1,10 +1,11 @@
-import { CrownTwoTone } from '@ant-design/icons'
 import { Button, Card, Carousel, Input, Modal, Row } from 'antd'
+import { Crown } from 'lucide-react'
 import React from 'react'
 import { IProFeatures } from '../../models/IProFeatures'
 import { localize } from '../../utils/Language'
 import Toaster from '../../utils/Toaster'
 import ApiComponent from '../global/ApiComponent'
+import CardHeading from '../global/CardHeading'
 import NewTabLink from '../global/NewTabLink'
 import ProFeaturesConfigs from './ProFeaturesConfigs'
 
@@ -39,7 +40,7 @@ export default class ProFeatures extends ApiComponent<
             <div className="slow-fadein-slow">
                 <Card
                     title={
-                        <div style={{}}>
+                        <CardHeading icon={Crown}>
                             <a
                                 href="https://pro.caprover.com"
                                 target="_blank"
@@ -47,9 +48,7 @@ export default class ProFeatures extends ApiComponent<
                             >
                                 <b>CapRover PRO</b>
                             </a>
-                            &nbsp;&nbsp;
-                            <CrownTwoTone twoToneColor="#c27b00" />
-                        </div>
+                        </CardHeading>
                     }
                 >
                     {apiData.isSubscribed ? (

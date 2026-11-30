@@ -1,8 +1,10 @@
 import { Card, Col, Collapse, Row } from 'antd'
+import { Archive, ArrowUpCircle, Trash2 } from 'lucide-react'
 import { Component } from 'react'
 import { connect } from 'react-redux'
 import { IMobileComponent } from '../../models/ContainerProps'
 import { localize } from '../../utils/Language'
+import CardHeading from '../global/CardHeading'
 import AutomaticDiskCleanup from './AutomaticDiskCleanup'
 import BackupCreator from './BackupCreator'
 import CheckUpdate from './CheckUpdate'
@@ -31,10 +33,14 @@ class Maintenance extends Component<
                     >
                         <Card
                             style={{ height: '100%' }}
-                            title={localize(
-                                'maintenance.caprover_updates',
-                                'CapRover Updates'
-                            )}
+                            title={
+                                <CardHeading icon={ArrowUpCircle}>
+                                    {localize(
+                                        'maintenance.caprover_updates',
+                                        'CapRover Updates'
+                                    )}
+                                </CardHeading>
+                            }
                         >
                             <CheckUpdate isMobile={this.props.isMobile} />
                         </Card>
@@ -46,10 +52,14 @@ class Maintenance extends Component<
                     >
                         <Card
                             style={{ height: '100%' }}
-                            title={localize(
-                                'maintenance.configuration_backup',
-                                'Configuration Backup'
-                            )}
+                            title={
+                                <CardHeading icon={Archive}>
+                                    {localize(
+                                        'maintenance.configuration_backup',
+                                        'Configuration Backup'
+                                    )}
+                                </CardHeading>
+                            }
                         >
                             <BackupCreator isMobile={this.props.isMobile} />
                         </Card>
@@ -63,10 +73,14 @@ class Maintenance extends Component<
                     >
                         <Card
                             style={{ height: '100%' }}
-                            title={localize(
-                                'maintenance.docker_image_cleanup',
-                                'Docker Image Cleanup'
-                            )}
+                            title={
+                                <CardHeading icon={Trash2}>
+                                    {localize(
+                                        'maintenance.docker_image_cleanup',
+                                        'Docker Image Cleanup'
+                                    )}
+                                </CardHeading>
+                            }
                         >
                             <h3>
                                 {localize(

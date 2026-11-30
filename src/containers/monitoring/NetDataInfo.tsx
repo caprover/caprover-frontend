@@ -1,11 +1,13 @@
 import { AreaChartOutlined, PoweroffOutlined } from '@ant-design/icons'
 import { Button, Card, Col, Collapse, message, Row } from 'antd'
+import { Activity } from 'lucide-react'
 import { connect } from 'react-redux'
 import { IMobileComponent } from '../../models/ContainerProps'
 import { localize } from '../../utils/Language'
 import Toaster from '../../utils/Toaster'
 import Utils from '../../utils/Utils'
 import ApiComponent from '../global/ApiComponent'
+import CardHeading from '../global/CardHeading'
 import CenteredSpinner from '../global/CenteredSpinner'
 import ErrorRetry from '../global/ErrorRetry'
 import NetDataDescription from './NetDataDescription'
@@ -91,10 +93,14 @@ class NetDataInfo extends ApiComponent<
                 <Row justify="center">
                     <Col xs={{ span: 24 }}>
                         <Card
-                            title={localize(
-                                'netdata.net_data_monitoring_tool',
-                                'NetData Monitoring Tool'
-                            )}
+                            title={
+                                <CardHeading icon={Activity}>
+                                    {localize(
+                                        'netdata.net_data_monitoring_tool',
+                                        'NetData Monitoring Tool'
+                                    )}
+                                </CardHeading>
+                            }
                         >
                             <NetDataDescription />
                             <hr />

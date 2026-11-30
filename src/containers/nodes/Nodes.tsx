@@ -1,4 +1,5 @@
 import { Alert, Col, Divider, message, Row } from 'antd'
+import { CapRoverModels } from 'caprover-api'
 import { connect } from 'react-redux'
 import { localize } from '../../utils/Language'
 import Logger from '../../utils/Logger'
@@ -7,6 +8,7 @@ import ApiComponent from '../global/ApiComponent'
 import CenteredSpinner from '../global/CenteredSpinner'
 import ClickableLink from '../global/ClickableLink'
 import ErrorRetry from '../global/ErrorRetry'
+import StatusPill from '../global/StatusPill'
 import AddNode, { INodeToAdd } from './AddNode'
 
 class CurrentNodes extends ApiComponent<
@@ -71,7 +73,8 @@ class CurrentNodes extends ApiComponent<
     }
 
     createNodes() {
-        const nodes: any[] = this.state.apiData.nodes || []
+        const nodes: CapRoverModels.ServerDockerInfo[] =
+            this.state.apiData.nodes || []
 
         return nodes.map((node) => {
             return (
@@ -99,9 +102,14 @@ class CurrentNodes extends ApiComponent<
                     <Row>
                         <Col lg={{ span: 12 }} xs={{ span: 24 }}>
                             <b>{localize('nodes.type', 'Type: ')} </b>
-                            {node.isLeader
-                                ? localize('nodes.leader', 'Leader (Main Node)')
-                                : node.type}
+                            <StatusPill tone="neutral">
+                                {node.isLeader
+                                    ? localize(
+                                          'nodes.leader',
+                                          'Leader (Main Node)'
+                                      )
+                                    : node.type}
+                            </StatusPill>
                         </Col>
                         <Col lg={{ span: 12 }} xs={{ span: 24 }}>
                             <b>{localize('nodes.ip_address', 'IP: ')} </b>
@@ -111,11 +119,31 @@ class CurrentNodes extends ApiComponent<
                     <Row>
                         <Col lg={{ span: 12 }} xs={{ span: 24 }}>
                             <b>{localize('nodes.state', 'State: ')} </b>
-                            {node.state}
+                            {node.state && (
+                                <StatusPill
+                                    tone={
+                                        node.state === 'ready'
+                                            ? 'success'
+                                            : 'warning'
+                                    }
+                                >
+                                    {node.state}
+                                </StatusPill>
+                            )}
                         </Col>
                         <Col lg={{ span: 12 }} xs={{ span: 24 }}>
                             <b>{localize('nodes.status', 'Status: ')} </b>
-                            {node.status}
+                            {node.status && (
+                                <StatusPill
+                                    tone={
+                                        node.status === 'active'
+                                            ? 'success'
+                                            : 'warning'
+                                    }
+                                >
+                                    {node.status}
+                                </StatusPill>
+                            )}
                         </Col>
                     </Row>
                     <br />

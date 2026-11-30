@@ -1,5 +1,6 @@
-import { Alert, Card, List, Space, Tag, Typography } from 'antd'
+import { Alert, Card, List, Space, Typography } from 'antd'
 import { CapRoverModels } from 'caprover-api'
+import { Activity, History, Network, Ship } from 'lucide-react'
 import { connect } from 'react-redux'
 import { RouteComponentProps } from 'react-router'
 import { Link } from 'react-router-dom'
@@ -10,7 +11,9 @@ import { refreshDiskUsage } from '../../redux/actions/DiskUsageActions'
 import { localize } from '../../utils/Language'
 import AppRuntimeStatus, { RuntimeDataStatus } from '../apps/AppRuntimeStatus'
 import ApiComponent from '../global/ApiComponent'
+import CardHeading from '../global/CardHeading'
 import CenteredSpinner from '../global/CenteredSpinner'
+import StatusPill from '../global/StatusPill'
 import Timestamp from '../global/Timestamp'
 import DiskUsage from '../monitoring/DiskUsage'
 
@@ -225,7 +228,13 @@ export class Overview extends ApiComponent<
                         />
                     )}
                 <div className="server-overview-grid">
-                    <Card title={localize('overview.app_health', 'App Health')}>
+                    <Card
+                        title={
+                            <CardHeading icon={Activity}>
+                                {localize('overview.app_health', 'App Health')}
+                            </CardHeading>
+                        }
+                    >
                         {!apps ? (
                             <Alert
                                 type="warning"
@@ -332,10 +341,14 @@ export class Overview extends ApiComponent<
                         )}
                     </Card>
                     <Card
-                        title={localize(
-                            'menu_item.infrastructure',
-                            'Infrastructure'
-                        )}
+                        title={
+                            <CardHeading icon={Network}>
+                                {localize(
+                                    'menu_item.infrastructure',
+                                    'Infrastructure'
+                                )}
+                            </CardHeading>
+                        }
                     >
                         {!apiData.nodes ? (
                             <Alert
@@ -358,8 +371,8 @@ export class Overview extends ApiComponent<
                                             <strong>
                                                 {node.hostname || node.nodeId}
                                             </strong>{' '}
-                                            <Tag
-                                                color={
+                                            <StatusPill
+                                                tone={
                                                     node.state === 'ready' &&
                                                     node.status === 'active'
                                                         ? 'success'
@@ -368,7 +381,7 @@ export class Overview extends ApiComponent<
                                             >
                                                 {node.state || unavailable} /{' '}
                                                 {node.status || unavailable}
-                                            </Tag>
+                                            </StatusPill>
                                         </div>
                                     ))}
                                 </Space>
@@ -389,7 +402,9 @@ export class Overview extends ApiComponent<
                         refreshDiskUsage={self.props.refreshDiskUsage}
                         compact
                     />
-                    <Card title="CapRover">
+                    <Card
+                        title={<CardHeading icon={Ship}>CapRover</CardHeading>}
+                    >
                         {!apiData.version ? (
                             <Alert
                                 type="warning"
@@ -445,10 +460,14 @@ export class Overview extends ApiComponent<
                     </Card>
                 </div>
                 <Card
-                    title={localize(
-                        'overview.recent_deployments',
-                        'Recent Deployments'
-                    )}
+                    title={
+                        <CardHeading icon={History}>
+                            {localize(
+                                'overview.recent_deployments',
+                                'Recent Deployments'
+                            )}
+                        </CardHeading>
+                    }
                 >
                     {!apps ? (
                         <Alert
@@ -486,15 +505,15 @@ export class Overview extends ApiComponent<
                                             )}{' '}
                                             {deployment.version.version}
                                         </span>
-                                        <Tag
-                                            color={
+                                        <StatusPill
+                                            tone={
                                                 deployment.isCurrent
                                                     ? 'success'
                                                     : deployment.version
                                                             .deployedImageName
-                                                      ? 'default'
+                                                      ? 'neutral'
                                                       : deployment.isBuilding
-                                                        ? 'processing'
+                                                        ? 'info'
                                                         : 'error'
                                             }
                                         >
@@ -518,7 +537,7 @@ export class Overview extends ApiComponent<
                                                           'apps.deploy_failed_deploy_tooltip',
                                                           'Failed deploy'
                                                       )}
-                                        </Tag>
+                                        </StatusPill>
                                         <Timestamp
                                             timestamp={
                                                 deployment.version.timeStamp

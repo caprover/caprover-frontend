@@ -4,6 +4,7 @@ import { RotateCcw } from 'lucide-react'
 import { Component } from 'react'
 import { localize } from '../../../../utils/Language'
 import Utils from '../../../../utils/Utils'
+import StatusPill from '../../../global/StatusPill'
 import Timestamp from '../../../global/Timestamp'
 import { IAppVersion } from '../../AppDefinition'
 
@@ -16,10 +17,9 @@ export default class AppVersionTable extends Component<{
         const imageName = versionDetails.deployedImageName
         if (imageName && version === this.props.deployedVersion) {
             return (
-                <span className="status-pill status-pill-success">
-                    <span className="status-pill-dot" aria-hidden="true" />
+                <StatusPill tone="success">
                     {localize('apps.deploy_status_active', 'Active')}
-                </span>
+                </StatusPill>
             )
         }
 
@@ -31,17 +31,17 @@ export default class AppVersionTable extends Component<{
                         'No deployed image'
                     )}
                 >
-                    <span className="status-pill status-pill-error">
+                    <StatusPill tone="error">
                         {localize('apps.deploy_status_failed', 'Failed')}
-                    </span>
+                    </StatusPill>
                 </Tooltip>
             )
         }
 
         return (
-            <span className="status-pill status-pill-neutral">
+            <StatusPill tone="neutral">
                 {localize('apps.deploy_status_succeeded', 'Succeeded')}
-            </span>
+            </StatusPill>
         )
     }
 

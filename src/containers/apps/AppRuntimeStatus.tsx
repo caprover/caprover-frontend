@@ -5,7 +5,6 @@ import {
     Drawer,
     List,
     Space,
-    Tag,
     Tooltip,
     Typography,
 } from 'antd'
@@ -15,6 +14,7 @@ import { Component } from 'react'
 import { Link } from 'react-router-dom'
 import { localize } from '../../utils/Language'
 import Utils from '../../utils/Utils'
+import StatusPill from '../global/StatusPill'
 
 interface AppRuntimeStatusProps {
     appName: string
@@ -129,7 +129,7 @@ function getStateDuration(task: CapRoverModels.RuntimeTask): string {
         .replace('%s2', duration)
 }
 
-function getTaskTagColor(task: CapRoverModels.RuntimeTask): string {
+function getTaskStatusTone(task: CapRoverModels.RuntimeTask) {
     if (task.state === CapRoverModels.TaskState.Running) return 'success'
     if (
         task.state === CapRoverModels.TaskState.Failed ||
@@ -148,9 +148,9 @@ function getTaskTagColor(task: CapRoverModels.RuntimeTask): string {
         task.state === CapRoverModels.TaskState.Assigned ||
         task.state === CapRoverModels.TaskState.Accepted
     ) {
-        return 'processing'
+        return 'info'
     }
-    return 'default'
+    return 'neutral'
 }
 
 function getNewestRunningTask(
@@ -218,9 +218,9 @@ function renderTask(
                 title={
                     <Space>
                         <span>{getTaskTitle(task)}</span>
-                        <Tag color={getTaskTagColor(task)}>
+                        <StatusPill tone={getTaskStatusTone(task)}>
                             {getTaskStateLabel(task.state)}
-                        </Tag>
+                        </StatusPill>
                     </Space>
                 }
                 description={
@@ -462,15 +462,16 @@ export default class AppRuntimeStatus extends Component<
                 this.props.configuredInstances !== undefined
             ) {
                 return (
-                    <Tag color="default" style={{ marginInlineEnd: 0 }}>
+                    <StatusPill tone="neutral">
                         {this.props.configuredInstances}
-                    </Tag>
+                    </StatusPill>
                 )
             }
             return <></>
         }
 
         const runtime = this.props.runtime
+        const badgeStatus = getStatusBadge(runtime)
         const statusLabel = getStatusLabel(runtime)
         const runtimeSummary = getRuntimeSummary(runtime)
         const accessibleStatus = `${this.props.appName}, ${statusLabel}${
@@ -493,14 +494,20 @@ export default class AppRuntimeStatus extends Component<
                         onClick={() => this.setState({ isDrawerOpen: true })}
                     >
                         {this.props.showInstances ? (
-                            <Tag color={getStatusBadge(runtime)}>
+                            <StatusPill
+                                tone={
+                                    badgeStatus === 'default'
+                                        ? 'neutral'
+                                        : badgeStatus
+                                }
+                            >
                                 {getInstanceCount(
                                     runtime,
                                     this.props.showRatio
                                 )}
-                            </Tag>
+                            </StatusPill>
                         ) : (
-                            <Badge status={getStatusBadge(runtime)} />
+                            <Badge status={badgeStatus} />
                         )}
                     </Button>
                 </Tooltip>

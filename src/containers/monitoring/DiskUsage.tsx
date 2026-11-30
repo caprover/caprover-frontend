@@ -7,13 +7,15 @@ import {
     Row,
     Space,
     Spin,
-    Tag,
     theme,
 } from 'antd'
 import { CapRoverModels } from 'caprover-api'
+import { HardDrive } from 'lucide-react'
 import { RouteComponentProps } from 'react-router'
 import DiskUsageViewState from '../../models/DiskUsageViewState'
 import { localize } from '../../utils/Language'
+import CardHeading from '../global/CardHeading'
+import StatusPill from '../global/StatusPill'
 
 interface DiskUsageProps {
     compact?: boolean
@@ -175,8 +177,8 @@ export default function DiskUsage({
         cardExtra = (
             <Space>
                 {diskUsage.isLoading && <Spin size="small" />}
-                <Tag
-                    color={
+                <StatusPill
+                    tone={
                         reading.disk.severity === 'critical'
                             ? 'error'
                             : reading.disk.severity === 'warning'
@@ -185,7 +187,7 @@ export default function DiskUsage({
                     }
                 >
                     {getSeverityLabel(reading.disk.severity)}
-                </Tag>
+                </StatusPill>
             </Space>
         )
         cardContent = (
@@ -271,7 +273,11 @@ export default function DiskUsage({
         <Row justify="center">
             <Col xs={{ span: 24 }}>
                 <Card
-                    title={localize('disk_usage.title', 'Disk Usage')}
+                    title={
+                        <CardHeading icon={HardDrive}>
+                            {localize('disk_usage.title', 'Disk Usage')}
+                        </CardHeading>
+                    }
                     extra={cardExtra}
                 >
                     {cardContent}

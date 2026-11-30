@@ -1,10 +1,12 @@
 import { Card } from 'antd'
+import { Palette, Shield, SlidersHorizontal } from 'lucide-react'
 import { connect } from 'react-redux'
 import { IMobileComponent } from '../../models/ContainerProps'
 import { IProFeatures } from '../../models/IProFeatures'
 import { localize } from '../../utils/Language'
 import Toaster from '../../utils/Toaster'
 import ApiComponent from '../global/ApiComponent'
+import CardHeading from '../global/CardHeading'
 import DarkModeSwitch from '../global/DarkModeSwitch'
 import LanguageSelector from '../global/LanguageSelector'
 import ChangePass from './ChangePass'
@@ -61,7 +63,13 @@ export class Settings extends ApiComponent<
                 />
                 <DomainsHttps />
                 <div className="settings-grid">
-                    <Card title={localize('settings.security', 'Security')}>
+                    <Card
+                        title={
+                            <CardHeading icon={Shield}>
+                                {localize('settings.security', 'Security')}
+                            </CardHeading>
+                        }
+                    >
                         <ChangePass isMobile={this.props.isMobile} />
                         {this.state.apiData?.isFeatureFlagEnabled &&
                             this.state.apiData.isSubscribed && (
@@ -73,7 +81,13 @@ export class Settings extends ApiComponent<
                                 </>
                             )}
                     </Card>
-                    <Card title={localize('settings.appearance', 'Appearance')}>
+                    <Card
+                        title={
+                            <CardHeading icon={Palette}>
+                                {localize('settings.appearance', 'Appearance')}
+                            </CardHeading>
+                        }
+                    >
                         <div className="settings-preference">
                             <span>
                                 {localize('navigation.language', 'Language')}
@@ -90,7 +104,13 @@ export class Settings extends ApiComponent<
                         <ThemeSettings />
                     </Card>
                 </div>
-                <Card title={localize('settings.advanced', 'Advanced')}>
+                <Card
+                    title={
+                        <CardHeading icon={SlidersHorizontal}>
+                            {localize('settings.advanced', 'Advanced')}
+                        </CardHeading>
+                    }
+                >
                     <h3>
                         {localize(
                             'settings.nginx_configurations',

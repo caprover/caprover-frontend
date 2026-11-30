@@ -1,11 +1,13 @@
 import { PoweroffOutlined } from '@ant-design/icons'
 import { Button, Card, Col, Collapse, Row, message } from 'antd'
+import { ChartNoAxesColumn } from 'lucide-react'
 import { connect } from 'react-redux'
 import { IMobileComponent } from '../../models/ContainerProps'
 import { localize } from '../../utils/Language'
 import Toaster from '../../utils/Toaster'
 import Utils from '../../utils/Utils'
 import ApiComponent from '../global/ApiComponent'
+import CardHeading from '../global/CardHeading'
 import CenteredSpinner from '../global/CenteredSpinner'
 import ErrorRetry from '../global/ErrorRetry'
 import GoAccessDescription from './GoAccessDescription'
@@ -85,10 +87,14 @@ class GoAccessInfo extends ApiComponent<
                 <Row justify="center">
                     <Col xs={{ span: 24 }}>
                         <Card
-                            title={localize(
-                                'goaccess.log_analyzer',
-                                'GoAccess Log Analyzer'
-                            )}
+                            title={
+                                <CardHeading icon={ChartNoAxesColumn}>
+                                    {localize(
+                                        'goaccess.log_analyzer',
+                                        'GoAccess Log Analyzer'
+                                    )}
+                                </CardHeading>
+                            }
                         >
                             <GoAccessDescription />
                             <hr />

@@ -1,4 +1,4 @@
-import { Button, Card, Col, Input, Modal, Row, Space, Tag, Tooltip } from 'antd'
+import { Button, Card, Col, Input, Modal, Row, Space, Tooltip } from 'antd'
 import { Globe, LockKeyhole, ShieldCheck } from 'lucide-react'
 import { connect } from 'react-redux'
 import { Fragment } from 'react/jsx-runtime'
@@ -8,9 +8,11 @@ import { localize } from '../../utils/Language'
 import Toaster from '../../utils/Toaster'
 import Utils from '../../utils/Utils'
 import ApiComponent from '../global/ApiComponent'
+import CardHeading from '../global/CardHeading'
 import CenteredSpinner from '../global/CenteredSpinner'
 import ErrorRetry from '../global/ErrorRetry'
 import NewTabLink from '../global/NewTabLink'
+import StatusPill from '../global/StatusPill'
 const Search = Input.Search
 
 interface DomainsHttpsProps {
@@ -477,15 +479,19 @@ export class DomainsHttps extends ApiComponent<
                 <Col span={24}>
                     <Card
                         title={
-                            this.props.guided
-                                ? localize(
-                                      'dashboard.root_domain_configurations',
-                                      'CapRover Root Domain Configurations'
-                                  )
-                                : localize(
-                                      'settings.domains_https',
-                                      'Domains & HTTPS'
-                                  )
+                            this.props.guided ? (
+                                localize(
+                                    'dashboard.root_domain_configurations',
+                                    'CapRover Root Domain Configurations'
+                                )
+                            ) : (
+                                <CardHeading icon={Globe}>
+                                    {localize(
+                                        'settings.domains_https',
+                                        'Domains & HTTPS'
+                                    )}
+                                </CardHeading>
+                            )
                         }
                     >
                         {!this.props.guided && (
@@ -501,11 +507,11 @@ export class DomainsHttps extends ApiComponent<
                                         )}
                                 </strong>
                                 <Space wrap>
-                                    <Tag
-                                        color={
+                                    <StatusPill
+                                        tone={
                                             self.state.apiData.hasRootSsl
                                                 ? 'success'
-                                                : 'default'
+                                                : 'neutral'
                                         }
                                     >
                                         HTTPS:{' '}
@@ -518,12 +524,12 @@ export class DomainsHttps extends ApiComponent<
                                                   'dashboard.not_configured',
                                                   'Not configured'
                                               )}
-                                    </Tag>
-                                    <Tag
-                                        color={
+                                    </StatusPill>
+                                    <StatusPill
+                                        tone={
                                             self.state.apiData.forceSsl
                                                 ? 'success'
-                                                : 'default'
+                                                : 'neutral'
                                         }
                                     >
                                         {localize(
@@ -540,7 +546,7 @@ export class DomainsHttps extends ApiComponent<
                                                   'dashboard.disabled',
                                                   'Disabled'
                                               )}
-                                    </Tag>
+                                    </StatusPill>
                                 </Space>
                             </Space>
                         )}
