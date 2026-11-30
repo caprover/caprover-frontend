@@ -290,7 +290,7 @@ export default class AppConfigs extends Component<
                             paddingBottom: otherApps.length ? 4 : 12,
                         }}
                     >
-                        <Col xs={24} md={8}>
+                        <Col xs={24} lg={8}>
                             <Input
                                 addonBefore={localize(
                                     'apps.app_config_vol_path',
@@ -317,7 +317,7 @@ export default class AppConfigs extends Component<
                         </Col>
                         <Col
                             xs={24}
-                            md={8}
+                            lg={8}
                             className={value.hostPath ? 'hide-on-demand' : ''}
                         >
                             <Input
@@ -346,7 +346,7 @@ export default class AppConfigs extends Component<
 
                         <Col
                             xs={24}
-                            md={8}
+                            lg={8}
                             className={!value.hostPath ? 'hide-on-demand' : ''}
                         >
                             <Tooltip
@@ -379,8 +379,9 @@ export default class AppConfigs extends Component<
                                 />
                             </Tooltip>
                         </Col>
-                        <Col xs={24} md={8}>
+                        <Col xs={24} lg={8}>
                             <Button
+                                className="volume-path-toggle"
                                 type="dashed"
                                 onClick={() => {
                                     const newApiData = Utils.copyObject(

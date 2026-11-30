@@ -242,10 +242,6 @@ body {
 .ant-btn svg {
     flex-shrink: 0;
 }
-:where(.workspace-content) .ant-card-bordered:not(.apps-page, .app-details-card) {
-    border-radius: var(--caprover-surface-radius, var(--ant-border-radius-lg));
-    box-shadow: var(--caprover-surface-shadow, none);
-}
 .ant-card-head-title {
     font-weight: var(--caprover-heading-weight, 550);
     letter-spacing: var(--caprover-heading-tracking, -0.025em);
@@ -439,8 +435,10 @@ body {
     border: 0;
     background: transparent;
 }
+html[data-caprover-theme='default'] .app-details-card {
+    --ant-card-header-bg: var(--ant-color-bg-container);
+}
 .app-details-card > .ant-card-head {
-    background: var(--ant-color-bg-container);
     padding: 16px 16px 0;
     border: 0;
 }
@@ -460,7 +458,7 @@ body {
     color: var(--ant-color-text-secondary);
 }
 .app-details-card .ant-tabs-nav {
-    background: var(--ant-color-bg-container);
+    background: var(--ant-card-header-bg);
     padding-inline: 16px;
     margin-bottom: 24px;
 }
@@ -473,6 +471,13 @@ body {
 }
 .http-settings {
     max-width: 960px;
+}
+.volume-path-toggle.ant-btn {
+    max-width: 100%;
+    min-height: var(--ant-control-height);
+    height: auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 .form-section-gap {
     height: 24px;
@@ -983,6 +988,7 @@ html[data-caprover-dark='true'] {
 .deployment-tab > .ant-card {
     min-width: 0;
     overflow: hidden;
+    box-shadow: var(--caprover-surface-shadow, none);
 }
 
 .deployment-tab .ant-card-head-title {

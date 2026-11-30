@@ -40,7 +40,11 @@ export default class HttpSettings extends Component<
     }
 
     render() {
-        return <Card>{this.createHttpSettingsContent()}</Card>
+        return (
+            <Card className="http-settings">
+                {this.createHttpSettingsContent()}
+            </Card>
+        )
     }
 
     reFetchData() {
@@ -705,7 +709,7 @@ export default class HttpSettings extends Component<
         )
 
         return (
-            <div className="http-settings">
+            <div>
                 <p>
                     {Utils.formatText(
                         str,
