@@ -536,6 +536,7 @@
   "one_click_app_selector.description": "Plak hieronder je Docker Compose YAML-bestand. Lees eerst de %s1.",
   "one_click_app_selector.documentation_link": "documentatie over Docker Compose-compatibiliteit",
   "one_click_app_selector.invalid_compose_json_toast": "De ingevoerde Docker Compose JSON is ongeldig. Corrigeer dit voordat je doorgaat.",
+  "one_click_app_selector.unsupported_template_version": "One-Click-sjabloonversie {version} wordt niet ondersteund. Dit dashboard ondersteunt v4 en v5.",
   "oneclick_app_selector.app_selection_info": "Kies een app, een database of een bundel (app+database) uit de onderstaande lijst. De rest is magie..!",
   "oneclick_app_selector.card_title": "One-Click Apps",
   "oneclick_app_selector.custom_template_info": "Dit is voornamelijk voor testen. Je kunt je aangepaste One-Click app sjabloon hier kopiëren en plakken. Voor voorbeelden en ideeën, zie ",

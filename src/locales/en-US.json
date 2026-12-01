@@ -536,6 +536,7 @@
   "one_click_app_selector.description": "Please paste your Docker Compose YAML file below. Make sure you read the %s1.",
   "one_click_app_selector.documentation_link": "Docker Compose compatibility documentation",
   "one_click_app_selector.invalid_compose_json_toast": "The Docker Compose JSON you have entered is not valid. Please fix it before proceeding.",
+  "one_click_app_selector.unsupported_template_version": "Unsupported One-Click template version: {version}. This dashboard supports v4 and v5.",
   "oneclick_app_selector.app_selection_info": "Choose an app, a database or a bundle (app+database) from the list below. The rest is magic, well... Wizard!",
   "oneclick_app_selector.card_title": "One Click Apps",
   "oneclick_app_selector.custom_template_info": "This is mainly for testing. You can copy and paste your custom One-Click app template here. For examples and ideas, see ",

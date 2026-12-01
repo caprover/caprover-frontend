@@ -10,6 +10,7 @@ describe('getIgnoredDockerComposeFields', () => {
                         image: 'nginx',
                         build: { context: '.', args: { image: 'ignored' } },
                         restart: 'always',
+                        entrypoint: '/bin/sh',
                         deploy: { replicas: 3 },
                     },
                     db: { image: 'mysql', container_name: 'db' },

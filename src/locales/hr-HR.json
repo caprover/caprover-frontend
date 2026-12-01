@@ -536,6 +536,7 @@
   "one_click_app_selector.description": "U nastavku zalijepite svoju Docker Compose YAML datoteku. Obavezno pročitajte %s1.",
   "one_click_app_selector.documentation_link": "dokumentaciju o kompatibilnosti s Docker Composeom",
   "one_click_app_selector.invalid_compose_json_toast": "Uneseni Docker Compose JSON nije valjan. Ispravite ga prije nastavka.",
+  "one_click_app_selector.unsupported_template_version": "Nepodržana verzija predloška One-Click: {version}. Ova nadzorna ploča podržava v4 i v5.",
   "oneclick_app_selector.app_selection_info": "Odaberite aplikaciju, bazu podataka ili paket (aplikacija+baza podataka) s popisa ispod.",
   "oneclick_app_selector.card_title": "One-Click aplikacije",
   "oneclick_app_selector.custom_template_info": "Ovo je uglavnom za testiranje. Ovdje možete kopirati i zalijepiti svoj prilagođeni predložak One-Click aplikacija. Za primjere i ideje, pogledajte ",

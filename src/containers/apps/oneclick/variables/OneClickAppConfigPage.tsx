@@ -4,6 +4,7 @@ import { RouteComponentProps } from 'react-router'
 import gfm from 'remark-gfm'
 import { IOneClickTemplate } from '../../../../models/IOneClickAppModels'
 import ErrorFactory from '../../../../utils/ErrorFactory'
+import { localize } from '../../../../utils/Language'
 import Toaster from '../../../../utils/Toaster'
 import Utils from '../../../../utils/Utils'
 import ApiComponent from '../../../global/ApiComponent'
@@ -81,10 +82,13 @@ export default class OneClickAppConfigPage extends ApiComponent<
                 ) as IOneClickTemplate
             })
             .then(function (data: IOneClickTemplate) {
-                if (`${data.captainVersion}` !== '4') {
+                if (!['4', '5', 4, 5].includes(data.captainVersion)) {
                     throw ErrorFactory.createError(
                         ErrorFactory.ILLEGAL_PARAMETER,
-                        `One-click app version is ${data.captainVersion}, this version supports "v4". Make sure your CapRover is up-to-date with the latest version!!`
+                        localize(
+                            'one_click_app_selector.unsupported_template_version',
+                            'Unsupported One-Click template version: {version}. This dashboard supports v4 and v5.'
+                        ).replace('{version}', String(data.captainVersion))
                     )
                 }
 

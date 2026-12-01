@@ -536,6 +536,7 @@
   "one_click_app_selector.description": "Docker Compose YAMLファイルを以下に貼り付けてください。必ず %s1 をお読みください。",
   "one_click_app_selector.documentation_link": "Docker Compose互換性ドキュメント",
   "one_click_app_selector.invalid_compose_json_toast": "入力された Docker Compose の JSON は無効です。修正してから続行してください。",
+  "one_click_app_selector.unsupported_template_version": "One-Click テンプレートのバージョン {version} はサポートされていません。このダッシュボードは v4 と v5 に対応しています。",
   "oneclick_app_selector.app_selection_info": "以下のリストから、アプリ、データベース、またはバンドル（アプリ+データベース）を選択してください。あとは魔法…いや、ウィザードの通りに進むだけです！",
   "oneclick_app_selector.card_title": "One-Click アプリ",
   "oneclick_app_selector.custom_template_info": "これは主にテスト用です。カスタムのOne-Clickアプリテンプレートをここにコピー＆ペーストできます。例やアイデアについては、次を参照してください： ",

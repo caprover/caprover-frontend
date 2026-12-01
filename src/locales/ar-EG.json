@@ -536,6 +536,7 @@
   "one_click_app_selector.description": "الصق ملف YAML الخاص بـ Docker Compose أدناه. تأكد من قراءة %s1.",
   "one_click_app_selector.documentation_link": "وثائق توافق Docker Compose",
   "one_click_app_selector.invalid_compose_json_toast": "بيانات JSON التي أدخلتها لـ Docker Compose غير صالحة. صححها قبل المتابعة.",
+  "one_click_app_selector.unsupported_template_version": "إصدار قالب One-Click غير مدعوم: {version}. تدعم لوحة التحكم هذه الإصدارين v4 وv5.",
   "oneclick_app_selector.app_selection_info": "اختر تطبيقًا، قاعدة بيانات، أو حزمة (تطبيق + قاعدة بيانات) من القائمة أدناه. الباقي سحر، حسنًا... ساحر!",
   "oneclick_app_selector.card_title": "تطبيقات بنقرة واحدة",
   "oneclick_app_selector.custom_template_info": "هذا أساسًا للاختبار. يمكنك نسخ ولصق قالب تطبيق One-Click المخصص الخاص بك هنا. للحصول على أمثلة وأفكار، انظر ",

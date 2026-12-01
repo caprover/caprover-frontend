@@ -3,7 +3,7 @@
 // https://github.com/caprover/caprover/blob/master/src/user/oneclick/OneClickAppDeploymentHelper.ts
 // depends_on (deployment order only):
 // https://github.com/caprover/caprover/blob/master/src/user/oneclick/OneClickAppDeployManager.ts
-// hostname, cap_add, and command:
+// hostname, cap_add, command, and entrypoint:
 // https://github.com/caprover/caprover/blob/master/src/utils/DockerComposeToServiceOverride.ts
 const consumedServiceFields = [
     'image',
@@ -14,6 +14,7 @@ const consumedServiceFields = [
     'hostname',
     'cap_add',
     'command',
+    'entrypoint',
     'caproverExtra',
 ]
 

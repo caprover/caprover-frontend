@@ -536,6 +536,7 @@
   "one_click_app_selector.description": "请在下方粘贴 Docker Compose YAML 文件，并确保阅读%s1。",
   "one_click_app_selector.documentation_link": "Docker Compose 兼容性文档",
   "one_click_app_selector.invalid_compose_json_toast": "输入的 Docker Compose JSON 无效，请修正后继续。",
+  "one_click_app_selector.unsupported_template_version": "不支持的 One-Click 模板版本：{version}。此控制面板支持 v4 和 v5。",
   "oneclick_app_selector.app_selection_info": "从下面的列表中选择一个应用、数据库或捆绑包（应用+数据库）。其余的就是魔法，嗯...向导！",
   "oneclick_app_selector.card_title": "一键式应用",
   "oneclick_app_selector.custom_template_info": "这主要用于测试。您可以在此处复制并粘贴您的自定义一键式应用模板。有关示例和想法，请参见",
