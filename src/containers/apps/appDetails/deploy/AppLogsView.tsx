@@ -171,8 +171,6 @@ export default class AppLogsView extends ApiComponent<
 
         return (
             <div>
-                <div style={{ height: 20 }} />
-
                 <div>
                     <div>
                         <Row

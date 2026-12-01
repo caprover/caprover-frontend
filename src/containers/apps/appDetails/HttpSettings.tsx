@@ -2,6 +2,7 @@ import { InfoCircleOutlined } from '@ant-design/icons'
 import type { SelectProps } from 'antd'
 import {
     Button,
+    Card,
     Checkbox,
     Col,
     Input,
@@ -40,9 +41,9 @@ export default class HttpSettings extends Component<
 
     render() {
         return (
-            <div className="http-settings">
+            <Card className="http-settings">
                 {this.createHttpSettingsContent()}
-            </div>
+            </Card>
         )
     }
 

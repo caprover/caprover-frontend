@@ -550,7 +550,7 @@ export class AppDetails extends ApiComponent<
                         <div className="app-actions-spacer" />
 
                         <Affix
-                            offsetBottom={10}
+                            offsetBottom={0}
                             target={() => {
                                 const newLocal = self.props.mainContainer
                                 return newLocal && newLocal.current

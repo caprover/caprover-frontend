@@ -1,5 +1,5 @@
 import { ArrowRightOutlined } from '@ant-design/icons'
-import { Button } from 'antd'
+import { Button, Card } from 'antd'
 import { Component } from 'react'
 import { AppDetailsTabProps } from '../AppDetails'
 import AppLogsView from '../deploy/AppLogsView'
@@ -11,8 +11,12 @@ class LogsTab extends Component<AppDetailsTabProps, any> {
         const appName = self.props.apiData.appDefinition.appName!
         return (
             <div>
-                <AppLogsView appName={appName} key={appName! + '-LogsView'} />
-                <div style={{ height: 40 }} />
+                <Card>
+                    <AppLogsView
+                        appName={appName}
+                        key={appName! + '-LogsView'}
+                    />
+                </Card>
                 {self.createGoAccess()}
             </div>
         )
@@ -24,7 +28,7 @@ class LogsTab extends Component<AppDetailsTabProps, any> {
 
         if (!self.props.apiData.goAccessInfo.isEnabled)
             return (
-                <div>
+                <Card style={{ marginTop: 16 }}>
                     Enable GoAccess Log Analyzer to view HTTP logs
                     <Button
                         style={{ marginLeft: 10 }}
@@ -34,7 +38,7 @@ class LogsTab extends Component<AppDetailsTabProps, any> {
                         shape="circle"
                         icon={<ArrowRightOutlined />}
                     />
-                </div>
+                </Card>
             )
 
         return (

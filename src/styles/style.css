@@ -126,7 +126,7 @@ body {
         var(--ant-color-border-secondary);
     border-radius: 0;
     overflow: hidden;
-    background: var(--ant-color-bg-container);
+    background: var(--ant-color-bg-layout);
 }
 .workspace-header {
     display: flex;
@@ -178,7 +178,6 @@ body {
 .workspace-content {
     display: flex;
     flex-direction: column;
-    background: var(--ant-color-bg-container);
 }
 .workspace-content > .ant-alert {
     margin: 12px 24px 0;
@@ -436,8 +435,11 @@ body {
     border: 0;
     background: transparent;
 }
+html[data-caprover-theme='default'] .app-details-card {
+    --ant-card-header-bg: var(--ant-color-bg-container);
+}
 .app-details-card > .ant-card-head {
-    padding: 0;
+    padding: 16px 16px 0;
     border: 0;
 }
 .app-details-card > .ant-card-body {
@@ -456,6 +458,8 @@ body {
     color: var(--ant-color-text-secondary);
 }
 .app-details-card .ant-tabs-nav {
+    background: var(--ant-card-header-bg);
+    padding-inline: 16px;
     margin-bottom: 24px;
 }
 .app-details-card .ant-tabs-tab {
@@ -467,6 +471,13 @@ body {
 }
 .http-settings {
     max-width: 960px;
+}
+.volume-path-toggle.ant-btn {
+    max-width: 100%;
+    min-height: var(--ant-control-height);
+    height: auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 .form-section-gap {
     height: 24px;
@@ -487,7 +498,10 @@ body {
     background: var(--ant-color-bg-container);
     border-radius: var(--caprover-surface-radius, 8px);
     padding: 12px 16px;
-    box-shadow: var(--caprover-surface-shadow, 0 4px 16px rgba(0, 0, 0, 0.06));
+    box-shadow: var(
+        --caprover-surface-shadow,
+        0 4px 16px var(--ant-color-fill-tertiary)
+    );
 }
 .app-details-actions > .ant-row {
     justify-content: space-between;
@@ -508,11 +522,6 @@ body {
     display: flex;
     flex-direction: column;
     gap: 24px;
-}
-.settings-page .ant-card-head,
-.monitoring-page .ant-card-head,
-.dashboard-page .ant-card-head {
-    border-bottom: 0;
 }
 .settings-page > .page-heading,
 .monitoring-page > .page-heading,
@@ -689,6 +698,9 @@ body {
     }
     .app-details-heading h2 {
         font-size: calc(var(--ant-font-size-heading-3, 24px) - 1px);
+    }
+    .app-details-card .ant-tabs-nav {
+        padding-inline: 8px;
     }
 }
 
