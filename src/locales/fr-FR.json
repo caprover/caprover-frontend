@@ -536,6 +536,7 @@
   "one_click_app_selector.description": "Collez votre fichier YAML Docker Compose ci-dessous. Assurez-vous de lire la %s1.",
   "one_click_app_selector.documentation_link": "documentation de compatibilité Docker Compose",
   "one_click_app_selector.invalid_compose_json_toast": "Le JSON Docker Compose saisi n'est pas valide. Corrigez-le avant de continuer.",
+  "one_click_app_selector.unsupported_template_version": "Version de modèle One-Click non prise en charge : {version}. Ce tableau de bord prend en charge les versions v4 et v5.",
   "oneclick_app_selector.app_selection_info": "Choisissez une application, une base de données ou un bundle (application + base de données) dans la liste ci-dessous. Le reste est magique, enfin... Un assistant !",
   "oneclick_app_selector.card_title": "Apps en Un-Clic",
   "oneclick_app_selector.custom_template_info": "Ceci est principalement destiné aux tests. Vous pouvez copier et coller votre modèle d'application en Un-Clic personnalisé ici. Pour des exemples et des idées, voir ",

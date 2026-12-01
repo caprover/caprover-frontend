@@ -536,6 +536,7 @@
   "one_click_app_selector.description": "Docker Compose YAML dosyanızı aşağıya yapıştırın. Devam etmeden önce şu kaynağı inceleyin: %s1.",
   "one_click_app_selector.documentation_link": "Docker Compose uyumluluk belgeleri",
   "one_click_app_selector.invalid_compose_json_toast": "Girdiğiniz Docker Compose JSON geçerli değil. Devam etmeden önce düzeltin.",
+  "one_click_app_selector.unsupported_template_version": "Desteklenmeyen One-Click şablon sürümü: {version}. Bu panel v4 ve v5 sürümlerini destekler.",
   "oneclick_app_selector.app_selection_info": "Aşağıdaki listeden bir uygulama, bir veritabanı veya bir paket (uygulama+veritabanı) seçin. Geri kalanı sihir, yani... Sihirbaz!",
   "oneclick_app_selector.card_title": "Tek Tıklamayla Uygulamalar",
   "oneclick_app_selector.custom_template_info": "Bu çoğunlukla test için kullanılır. Özel Tek-Tıklamayla uygulama şablonunuzu buraya kopyalayıp yapıştırabilirsiniz. Örnekler ve fikirler için ",

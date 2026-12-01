@@ -26,7 +26,8 @@ export interface IDockerComposeService {
     depends_on?: string[]
     hostname?: string
     cap_add?: string[]
-    command?: string | string[]
+    command?: string | string[] | null
+    entrypoint?: string | string[] | null
 
     // These are CapRover property, not DockerCompose. We use this instead of image if we need to extend the image.
     caproverExtra?: {
@@ -39,7 +40,7 @@ export interface IDockerComposeService {
 
 export interface IOneClickTemplate {
     services: IHashMapGeneric<IDockerComposeService>
-    captainVersion: number
+    captainVersion: number | string
     caproverOneClickApp: {
         instructions: {
             start: string

@@ -536,6 +536,7 @@
   "one_click_app_selector.description": "Cole abaixo seu arquivo YAML do Docker Compose. Leia também a %s1.",
   "one_click_app_selector.documentation_link": "documentação de compatibilidade do Docker Compose",
   "one_click_app_selector.invalid_compose_json_toast": "O JSON do Docker Compose informado é inválido. Corrija-o antes de continuar.",
+  "one_click_app_selector.unsupported_template_version": "Versão de modelo One-Click incompatível: {version}. Este painel aceita v4 e v5.",
   "oneclick_app_selector.app_selection_info": "Escolha um aplicativo, um banco de dados ou um pacote (app+banco de dados) da lista abaixo. O resto é magia, bem... um Feiticeiro!",
   "oneclick_app_selector.card_title": "Apps One Click",
   "oneclick_app_selector.custom_template_info": "Isso é principalmente para teste. Você pode copiar e colar seu modelo de aplicativo One-Click personalizado aqui. Para exemplos e ideias, veja ",

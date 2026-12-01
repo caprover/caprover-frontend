@@ -536,6 +536,7 @@
   "one_click_app_selector.description": "Вставьте ниже YAML-файл Docker Compose. Обязательно прочитайте %s1.",
   "one_click_app_selector.documentation_link": "документацию по совместимости с Docker Compose",
   "one_click_app_selector.invalid_compose_json_toast": "Введённый JSON для Docker Compose некорректен. Исправьте его перед продолжением.",
+  "one_click_app_selector.unsupported_template_version": "Версия шаблона One-Click {version} не поддерживается. Эта панель поддерживает v4 и v5.",
   "oneclick_app_selector.app_selection_info": "Выберите приложение, базу данных или набор (приложение + база данных) из списка ниже. Остальное — волшебный, ну... Помощник!",
   "oneclick_app_selector.card_title": "Приложения в один клик",
   "oneclick_app_selector.custom_template_info": "Это в основном для тестирования. Вы можете скопировать и вставить свой пользовательский шаблон приложения в один клик здесь. Для примеров и идей см. ",

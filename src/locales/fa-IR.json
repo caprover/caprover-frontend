@@ -536,6 +536,7 @@
   "one_click_app_selector.description": "فایل YAML مربوط به Docker Compose را در کادر زیر قرار دهید. حتماً %s1 را بخوانید.",
   "one_click_app_selector.documentation_link": "مستندات سازگاری Docker Compose",
   "one_click_app_selector.invalid_compose_json_toast": "محتوای JSON مربوط به Docker Compose معتبر نیست. پیش از ادامه آن را اصلاح کنید.",
+  "one_click_app_selector.unsupported_template_version": "نسخهٔ {version} قالب One-Click پشتیبانی نمی‌شود. این داشبورد از نسخه‌های v4 و v5 پشتیبانی می‌کند.",
   "oneclick_app_selector.app_selection_info": "یک برنامه، پایگاه داده یا باندل (برنامه+پایگاه داده) را از فهرست زیر انتخاب کنید. بقیه کار جادو است، خوب... جادوگر!",
   "oneclick_app_selector.card_title": "برنامه‌های یک کلیک",
   "oneclick_app_selector.custom_template_info": "این عمدتا برای آزمایش است. شما می‌توانید قالب برنامه یک کلیکی سفارشی خود را در اینجا کپی و جایگذاری کنید. برای نمونه‌ها و ایده‌ها، ببینید ",

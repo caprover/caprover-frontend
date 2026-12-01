@@ -52,8 +52,8 @@ export default class TemplateInputPage extends ApiComponent<
                 </div>
 
                 <InputJsonifier
-                    placeholder={`YAML or JSON # use captainVersion 4
-captainVersion: 4
+                    placeholder={`YAML or JSON
+captainVersion: 5
 services:
     $$cap_appname:
         image: someimage:$$cap_version

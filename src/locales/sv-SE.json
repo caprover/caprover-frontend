@@ -536,6 +536,7 @@
   "one_click_app_selector.description": "Klistra in din Docker Compose YAML-fil nedan. Se till att läsa %s1.",
   "one_click_app_selector.documentation_link": "dokumentationen om Docker Compose-kompatibilitet",
   "one_click_app_selector.invalid_compose_json_toast": "Den angivna Docker Compose-JSON-koden är ogiltig. Rätta den innan du fortsätter.",
+  "one_click_app_selector.unsupported_template_version": "One-Click-mallens version {version} stöds inte. Den här panelen stöder v4 och v5.",
   "oneclick_app_selector.app_selection_info": "Välj en app, en databas eller ett paket (app+databas) från listan nedan. Resten är magi, tja... trollkarl!",
   "oneclick_app_selector.card_title": "Enklicksappar",
   "oneclick_app_selector.custom_template_info": "Detta är främst för testning. Du kan kopiera och klistra in din anpassade One-Click-appmall här. För exempel och idéer, se ",

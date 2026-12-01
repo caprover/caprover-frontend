@@ -536,6 +536,7 @@
   "one_click_app_selector.description": "Füge unten deine Docker-Compose-YAML-Datei ein. Lies vorher unbedingt die %s1.",
   "one_click_app_selector.documentation_link": "Dokumentation zur Docker-Compose-Kompatibilität",
   "one_click_app_selector.invalid_compose_json_toast": "Das eingegebene Docker-Compose-JSON ist ungültig. Bitte korrigiere es, bevor du fortfährst.",
+  "one_click_app_selector.unsupported_template_version": "Nicht unterstützte One-Click-Vorlagenversion: {version}. Dieses Dashboard unterstützt v4 und v5.",
   "oneclick_app_selector.app_selection_info": "Wählen Sie eine App, eine Datenbank oder ein Bündel (App+Datenbank) aus der Liste unten aus.",
   "oneclick_app_selector.card_title": "One-Click-Apps",
   "oneclick_app_selector.custom_template_info": "Dies ist hauptsächlich für Tests. Sie können Ihre benutzerdefinierte One-Click-App-Vorlage hier kopieren und einfügen. Für Beispiele und Ideen siehe ",

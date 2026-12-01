@@ -536,6 +536,7 @@
   "one_click_app_selector.description": "Tempelkan berkas YAML Docker Compose Anda di bawah ini. Pastikan Anda membaca %s1.",
   "one_click_app_selector.documentation_link": "dokumentasi kompatibilitas Docker Compose",
   "one_click_app_selector.invalid_compose_json_toast": "JSON Docker Compose yang Anda masukkan tidak valid. Perbaiki sebelum melanjutkan.",
+  "one_click_app_selector.unsupported_template_version": "Versi templat One-Click tidak didukung: {version}. Dasbor ini mendukung v4 dan v5.",
   "oneclick_app_selector.app_selection_info": "Pilih aplikasi, database, atau bundel (aplikasi+database) dari daftar di bawah ini. Sisanya adalah sihir, baik... Penyihir!",
   "oneclick_app_selector.card_title": "Aplikasi Satu Klik",
   "oneclick_app_selector.custom_template_info": "Ini terutama untuk pengujian. Anda dapat menyalin dan menempelkan template One-Click aplikasi khusus Anda di sini. Untuk contoh dan ide, lihat ",
