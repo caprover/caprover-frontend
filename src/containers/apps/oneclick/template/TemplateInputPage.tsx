@@ -42,7 +42,7 @@ export default class TemplateInputPage extends ApiComponent<
                             'oneclick_app_selector.custom_template_info',
                             'This is mainly for testing. You can copy and paste your custom One-Click app template here. For examples and ideas, see '
                         )}
-                        <NewTabLink url="https://github.com/caprover/one-click-apps/tree/master/public/v4/apps">
+                        <NewTabLink url="https://github.com/caprover/one-click-apps">
                             {localize(
                                 'oneclick_app_selector.one_click_apps_github_repository_main_repo',
                                 'the main one click apps GitHub repository'
