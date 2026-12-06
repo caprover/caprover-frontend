@@ -16,16 +16,12 @@ export default class ProFeaturesConfigs extends ApiComponent<
     { onRefreshRequested: () => void },
     {
         proConfigs: IProConfig | undefined
-        saving: boolean
     }
 > {
-    private confirmedConfigs: IProConfig | undefined
-
     constructor(props: any) {
         super(props)
         this.state = {
             proConfigs: undefined,
-            saving: false,
         }
     }
 
@@ -38,7 +34,6 @@ export default class ProFeaturesConfigs extends ApiComponent<
                 return self.apiManager.getProConfigs()
             })
             .then(function (result) {
-                self.confirmedConfigs = Utils.copyObject(result.proConfigs)
                 self.setState({
                     proConfigs: result.proConfigs,
                 })
@@ -133,8 +128,6 @@ export default class ProFeaturesConfigs extends ApiComponent<
                 <Row justify="end">
                     <Button
                         type="primary"
-                        loading={self.state.saving}
-                        disabled={self.state.saving}
                         onClick={() => self.updateConfig(proConfigs)}
                     >
                         {localize('pro_features.save', 'Save')}
@@ -174,8 +167,7 @@ export default class ProFeaturesConfigs extends ApiComponent<
                     <Col span={8}>
                         <div>
                             <Checkbox
-                                disabled={self.state.saving}
-                                checked={
+                                defaultChecked={
                                     proConfigs.alerts.filter((it) => {
                                         return (
                                             it.event === key &&
@@ -237,7 +229,6 @@ export default class ProFeaturesConfigs extends ApiComponent<
                 <Switch
                     style={{ marginInlineEnd: 10, marginBottom: 3 }}
                     size="small"
-                    disabled={self.state.saving}
                     checkedChildren={<CheckOutlined />}
                     unCheckedChildren={<CloseOutlined />}
                     checked={!!proConfigs[key]}
@@ -269,24 +260,14 @@ export default class ProFeaturesConfigs extends ApiComponent<
 
     updateConfig(proConfigs: IProConfig) {
         const self = this
-        if (self.state.saving) return
-        self.setState({ saving: true })
-        return Promise.resolve()
+        return Promise.resolve() //
             .then(function () {
                 return self.apiManager.setProConfigs(proConfigs)
             })
+            .catch(Toaster.createCatcher())
             .then(function () {
-                self.confirmedConfigs = Utils.copyObject(proConfigs)
-                self.setState({ saving: false })
                 self.fetchContent()
                 self.props.onRefreshRequested()
-            })
-            .catch(function (error) {
-                self.setState({
-                    proConfigs: self.confirmedConfigs,
-                    saving: false,
-                })
-                Toaster.createCatcher()(error)
             })
     }
 }
