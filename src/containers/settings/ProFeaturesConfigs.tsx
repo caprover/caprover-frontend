@@ -93,6 +93,16 @@ export default class ProFeaturesConfigs extends ApiComponent<
                     'Get notified when build fails'
                 ),
             },
+            LowDiskSpace: {
+                text: localize(
+                    'pro_features.low_disk_space_email_alerts',
+                    'Low disk space email alerts'
+                ),
+                description: localize(
+                    'pro_features.get_notified_low_disk_space',
+                    'Get notified when disk space is low. CapRover checks daily the filesystem backing the Captain data directory on the node running CapRover.'
+                ),
+            },
         }
 
         return (
