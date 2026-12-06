@@ -26,6 +26,15 @@ Those existing requirements still apply.
 - Before coding, sketch the simplest implementation using existing primitives.
   Compare it with your proposal and justify any extra moving parts.
 
+- Keep pre-existing shortcomings outside the feature diff unless fixing them is
+  essential to the requested behavior. This includes shared error handling,
+  missing timeouts, and other reliability issues discovered during implementation.
+  Report each actionable issue, its impact, and a suggested follow-up in both
+  the PR description and the response to the maintainer.
+- If a requested acceptance criterion requires changing shared behavior beyond
+  the feature scope, flag the conflict before implementation and seek agreement
+  on whether to expand the scope or defer that criterion.
+
 ## Component responsibilities and data flow
 
 - Keep page-specific loading, refresh, and UI behavior in the relevant page or
@@ -100,6 +109,10 @@ Those existing requirements still apply.
 - Validate applicable changes with `yarn formatter`, `yarn tslint`,
   `CI=true yarn test --watchAll=false --runInBand`, and `yarn build`.
   Run relevant e2e tests when behavior warrants it; report what was actually run.
+- When changing dependencies, update the lockfile in the same change and verify
+  installation with the repository's frozen-lockfile command. If validation is
+  blocked, disclose the exact blocker and keep the PR in draft until resolved.
+  Inspect CI failures and address them before declaring the PR ready.
 - For UI changes, inspect the running UI when feasible, including mobile and
   warning/error states. Use actual screenshots for visual evidence; temporary
   mocked endpoints or fixtures must stay out of the PR.
