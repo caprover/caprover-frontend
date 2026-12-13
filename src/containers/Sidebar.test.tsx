@@ -1,5 +1,7 @@
 import '@testing-library/jest-dom'
 import { fireEvent, render, screen } from '@testing-library/react'
+import { createMemoryHistory } from 'history'
+import { Router } from 'react-router-dom'
 import Sidebar from './Sidebar'
 
 jest.mock('../utils/Language', () => ({
@@ -14,19 +16,22 @@ const renderSidebar = (
     collapsed = false,
     showSetup = true
 ) => {
-    const history = { push: jest.fn() }
+    const history = createMemoryHistory({
+        initialEntries: ['/apps/details/api'],
+    })
     const toggleSider = jest.fn()
     const onLogoutClicked = jest.fn()
     render(
-        <Sidebar
-            isMobile={isMobile}
-            showSetup={showSetup}
-            collapsed={collapsed}
-            toggleSider={toggleSider}
-            onLogoutClicked={onLogoutClicked}
-            location={{ pathname: '/apps/details/api' }}
-            history={history}
-        />
+        <Router history={history}>
+            <Sidebar
+                isMobile={isMobile}
+                showSetup={showSetup}
+                collapsed={collapsed}
+                toggleSider={toggleSider}
+                onLogoutClicked={onLogoutClicked}
+                location={history.location}
+            />
+        </Router>
     )
     return { history, toggleSider, onLogoutClicked }
 }
@@ -36,9 +41,20 @@ it('selects the active section on nested routes and keeps navigation direct', ()
     expect(screen.getByRole('menuitem', { name: 'Apps' })).toHaveClass(
         'ant-menu-item-selected'
     )
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Monitoring' }))
-    expect(history.push).toHaveBeenCalledWith('/monitoring')
+    fireEvent.click(screen.getByRole('link', { name: 'Monitoring' }))
+    expect(history.location.pathname).toBe('/monitoring')
 })
+
+it.each([false, true])(
+    'lets the browser handle modified clicks (compact: %s)',
+    (compact) => {
+        const { history } = renderSidebar(false, compact)
+        const link = screen.getByRole('link', { name: 'Monitoring' })
+        expect(link).toHaveAttribute('href', '/monitoring')
+        expect(fireEvent.click(link, { ctrlKey: true })).toBe(true)
+        expect(history.location.pathname).toBe('/apps/details/api')
+    }
+)
 
 it('keeps language selection accessible from the sidebar', async () => {
     renderSidebar()
@@ -61,8 +77,8 @@ it.each([false, true])(
 it('opens mobile navigation in a dismissible drawer', () => {
     const { toggleSider, history } = renderSidebar(true)
     expect(screen.getByRole('dialog')).toHaveTextContent('Navigation')
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Settings' }))
-    expect(history.push).toHaveBeenCalledWith('/settings')
+    fireEvent.click(screen.getByRole('link', { name: 'Settings' }))
+    expect(history.location.pathname).toBe('/settings')
     fireEvent.click(screen.getByRole('button', { name: 'Close' }))
     expect(toggleSider).toHaveBeenCalledTimes(1)
 })
@@ -72,10 +88,8 @@ it.each([false, true])(
     (isMobile) => {
         const { history } = renderSidebar(isMobile)
         expect(screen.getByText('Administration')).toBeInTheDocument()
-        fireEvent.click(
-            screen.getByRole('menuitem', { name: 'Infrastructure' })
-        )
-        expect(history.push).toHaveBeenCalledWith('/cluster')
+        fireEvent.click(screen.getByRole('link', { name: 'Infrastructure' }))
+        expect(history.location.pathname).toBe('/cluster')
     }
 )
 
@@ -96,7 +110,5 @@ it('keeps Overview and administration accessible during setup', () => {
     expect(
         screen.getByRole('menuitem', { name: 'Overview' })
     ).toBeInTheDocument()
-    expect(
-        screen.getByRole('menuitem', { name: 'Settings' })
-    ).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Settings' })).toBeInTheDocument()
 })
