@@ -19,11 +19,13 @@ import {
     LayoutDashboard,
     ListChecks,
     LogOut,
+    LucideIcon,
     Server,
     Settings,
     Wrench,
 } from 'lucide-react'
 import React, { useContext, useState } from 'react'
+import { Link } from 'react-router-dom'
 import CapRoverThemeContext from '../contexts/CapRoverThemeContext'
 import LanguageContext from '../contexts/LanguageContext'
 import ThemeParser from '../styles/theme/ThemeParser'
@@ -38,7 +40,6 @@ interface SidebarProps {
     toggleSider: () => void
     onLogoutClicked: () => void
     location: { pathname: string }
-    history: { push: (path: string) => void }
 }
 
 const Sidebar: React.FC<SidebarProps> = ({
@@ -48,7 +49,6 @@ const Sidebar: React.FC<SidebarProps> = ({
     toggleSider,
     onLogoutClicked,
     location,
-    history,
 }) => {
     const { currentTheme } = useContext(CapRoverThemeContext)
     const { currentLanguage } = useContext(LanguageContext)
@@ -58,55 +58,54 @@ const Sidebar: React.FC<SidebarProps> = ({
             ? 'dark'
             : 'light'
     const compact = collapsed && !isMobile
+    const navigationItem = (key: string, label: string, Icon: LucideIcon) => ({
+        key,
+        label: <Link to={'/' + key}>{label}</Link>,
+        icon: <Icon size={16} />,
+        title: compact ? label : undefined,
+    })
     const items: MenuProps['items'] = [
         ...(showSetup
             ? [
-                  {
-                      key: 'setup',
-                      label: localize('menu_item.setup', 'Setup'),
-                      icon: <ListChecks size={16} />,
-                  },
+                  navigationItem(
+                      'setup',
+                      localize('menu_item.setup', 'Setup'),
+                      ListChecks
+                  ),
               ]
             : []),
-        {
-            key: 'overview',
-            label: localize('menu_item.overview', 'Overview'),
-            icon: <LayoutDashboard size={16} />,
-        },
-        {
-            key: 'apps',
-            label: localize('menu_item.app', 'Apps'),
-            icon: <Boxes size={16} />,
-        },
-        {
-            key: 'monitoring',
-            label: localize('menu_item.monitoring', 'Monitoring'),
-            icon: <Activity size={16} />,
-        },
+        navigationItem(
+            'overview',
+            localize('menu_item.overview', 'Overview'),
+            LayoutDashboard
+        ),
+        navigationItem('apps', localize('menu_item.app', 'Apps'), Boxes),
+        navigationItem(
+            'monitoring',
+            localize('menu_item.monitoring', 'Monitoring'),
+            Activity
+        ),
         {
             type: 'group',
             label: compact
                 ? ''
                 : localize('navigation.administration', 'Administration'),
             children: [
-                {
-                    key: 'cluster',
-                    label: localize(
-                        'menu_item.infrastructure',
-                        'Infrastructure'
-                    ),
-                    icon: <Server size={16} />,
-                },
-                {
-                    key: 'maintenance',
-                    label: localize('menu_item.maintenance', 'Maintenance'),
-                    icon: <Wrench size={16} />,
-                },
-                {
-                    key: 'settings',
-                    label: localize('menu_item.settings', 'Settings'),
-                    icon: <Settings size={16} />,
-                },
+                navigationItem(
+                    'cluster',
+                    localize('menu_item.infrastructure', 'Infrastructure'),
+                    Server
+                ),
+                navigationItem(
+                    'maintenance',
+                    localize('menu_item.maintenance', 'Maintenance'),
+                    Wrench
+                ),
+                navigationItem(
+                    'settings',
+                    localize('menu_item.settings', 'Settings'),
+                    Settings
+                ),
             ],
         },
     ]
@@ -131,7 +130,6 @@ const Sidebar: React.FC<SidebarProps> = ({
                 mode="inline"
                 inlineCollapsed={compact}
                 items={items}
-                onClick={(e) => history.push('/' + e.key)}
             />
             <div className="sidebar-footer">
                 <div className="sidebar-tools">

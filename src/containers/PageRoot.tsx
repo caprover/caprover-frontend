@@ -143,7 +143,6 @@ export class PageRoot extends ApiComponent<
                     collapsed={this.state.collapsed}
                     toggleSider={this.toggleSider}
                     location={this.props.location}
-                    history={this.props.history}
                     onLogoutClicked={() => {
                         ApiManager.clearAuthKeys()
                         self.goToLogin()
