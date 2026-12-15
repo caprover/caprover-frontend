@@ -163,7 +163,8 @@ export default class AppLogsView extends ApiComponent<
             }
         })
 
-        return filteredLines.join('\n')
+        // Reset colors at each line so a hidden line cannot leave its style on the next one
+        return filteredLines.join('\u001b[0m\n')
     }
 
     render() {

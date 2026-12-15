@@ -64,9 +64,13 @@ export default {
             if (!sequence.startsWith('\u001B[') || !sequence.endsWith('m'))
                 continue
 
-            for (const code of sequence.slice(2, -1).split(';').map(Number)) {
-                if (code === 38 || code === 48) break // 256/RGB colors are not supported
-                if (code === 0) {
+            const codes = sequence.slice(2, -1).split(';').map(Number)
+            for (let i = 0; i < codes.length; i++) {
+                const code = codes[i]
+                if (code === 38 || code === 48) {
+                    // 256/RGB colors are not supported: skip their parameters
+                    i += codes[i + 1] === 5 ? 2 : 4
+                } else if (code === 0) {
                     color = 0
                     bold = false
                 } else if (code === 1) bold = true

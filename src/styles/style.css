@@ -766,6 +766,7 @@ hr {
     min-height: 250px !important;
     height: 250px;
     resize: vertical;
+    overflow-wrap: break-word;
     margin: 0;
     border: 2px solid var(--ant-color-border);
     border-radius: 5px;

@@ -18,6 +18,12 @@ describe('Utils.formatAnsiColors', () => {
         )
     })
 
+    it('keeps parsing the codes that follow a 256-color parameter', () => {
+        expect(render('\u001b[48;5;235;31mred\u001b[38;2;1;2;3;0mplain')).toBe(
+            '<span style="color:var(--ansi-31)">red</span><span>plain</span>'
+        )
+    })
+
     it('drops unsupported and non-color escape sequences', () => {
         expect(render('\u001b[38;5;196mx\u001b[2Ky\u001b[m')).toBe(
             '<span>xy</span>'
