@@ -1,5 +1,5 @@
 import { LoadingOutlined } from '@ant-design/icons'
-import { Alert, Button, Flex, Input, Spin } from 'antd'
+import { Alert, Button, Flex, Spin } from 'antd'
 import { SquareTerminal } from 'lucide-react'
 import { PropsWithChildren } from 'react'
 import { localize } from '../../../../utils/Language'
@@ -88,11 +88,8 @@ export default class BuildLogsView extends ApiComponent<
                 let lineAdded = false
 
                 let buildLogs = self.state.buildLogs
-                const ansiRegex = Utils.getAnsiColorRegex()
                 for (let i = firstLinesToPrint; i < lines.length; i++) {
-                    const newLine = (lines[i] || '')
-                        .trim()
-                        .replace(ansiRegex, '')
+                    const newLine = (lines[i] || '').trim()
                     buildLogs += newLine + '\n'
 
                     lineAdded = true
@@ -188,15 +185,15 @@ export default class BuildLogsView extends ApiComponent<
                         showLogs ? 'deployment-build-logs' : 'hide-on-demand'
                     }
                 >
-                    <Input.TextArea
+                    <pre
                         id="buildlog-text-id"
                         className="logs-output"
                         style={{
                             whiteSpace: 'pre',
                         }}
-                        readOnly
-                        value={self.state.buildLogs}
-                    />
+                    >
+                        {Utils.formatAnsiColors(self.state.buildLogs)}
+                    </pre>
                 </div>
             </div>
         )
