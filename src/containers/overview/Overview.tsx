@@ -1,4 +1,4 @@
-import { Alert, Card, List, Space, Typography } from 'antd'
+import { Alert, Button, Card, List, Space, Typography } from 'antd'
 import { CapRoverModels } from 'caprover-api'
 import { Activity, History, Network, Ship } from 'lucide-react'
 import { connect } from 'react-redux'
@@ -243,14 +243,40 @@ export class Overview extends ApiComponent<
                                     'overview.apps_unavailable',
                                     'App data is unavailable. Refresh to try again.'
                                 )}
+                                action={
+                                    <Button
+                                        size="small"
+                                        onClick={() => self.reFetchData()}
+                                    >
+                                        {localize(
+                                            'overview.refresh',
+                                            'Refresh'
+                                        )}
+                                    </Button>
+                                }
                             />
                         ) : apps.length === 0 ? (
-                            <p>
-                                {localize(
-                                    'overview.no_apps',
-                                    'No apps yet. Create your first app to get started.'
-                                )}
-                            </p>
+                            <>
+                                <p>
+                                    {localize(
+                                        'overview.no_apps',
+                                        'No apps yet. Create your first app to get started.'
+                                    )}
+                                </p>
+                                <Button
+                                    type="primary"
+                                    onClick={() =>
+                                        self.props.history.push(
+                                            '/apps?create=true'
+                                        )
+                                    }
+                                >
+                                    {localize(
+                                        'create_new_app.create_app',
+                                        'Create App'
+                                    )}
+                                </Button>
+                            </>
                         ) : (
                             <>
                                 <div className="overview-value">

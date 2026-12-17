@@ -16,4 +16,6 @@ jobs:
             - uses: actions/setup-node@v1
               with:
                   node-version: 18
-            - run: yarn install --frozen-lockfile && CI=true yarn test --watchAll=false
+            # --runInBand: heavy antd suites time out under parallel workers
+            # on CI runners; serial run matches the repo validation guidance.
+            - run: yarn install --frozen-lockfile && CI=true yarn test --watchAll=false --runInBand
