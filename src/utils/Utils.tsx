@@ -67,8 +67,9 @@ export default {
             const codes = sequence.slice(2, -1).split(';').map(Number)
             for (let i = 0; i < codes.length; i++) {
                 const code = codes[i]
-                if (code === 38 || code === 48) {
+                if (code === 38 || code === 48 || code === 58) {
                     // 256/RGB colors are not supported: skip their parameters
+                    if (code === 38) color = 0
                     i += codes[i + 1] === 5 ? 2 : 4
                 } else if (code === 0) {
                     color = 0
