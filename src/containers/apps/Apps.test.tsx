@@ -86,7 +86,10 @@ const clickCreateApp = (dialog: HTMLElement) => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'Create App' }))
 }
 
-jest.setTimeout(15000)
+// These integration tests render the full antd modal/tree/tooltip stack and
+// query it by accessible role, which is slow on CI runners: the suite takes
+// ~150s serially and individual tests exceed 15s while still progressing.
+jest.setTimeout(60000)
 
 beforeAll(() => {
     Object.defineProperty(window, 'matchMedia', {
