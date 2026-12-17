@@ -72,7 +72,7 @@ describe('DiskUsageAlert', () => {
         )
 
         expect(
-            screen.getByText('Disk space is running low')
+            screen.getByText(/Disk space is running low/)
         ).toBeInTheDocument()
         expect(screen.getByText(/captain-01/)).toHaveTextContent(
             '3.2 GB available (8% of capacity)'
@@ -94,7 +94,7 @@ describe('DiskUsageAlert', () => {
         )
 
         expect(
-            screen.getByText('Disk space is critically low')
+            screen.getByText(/Disk space is critically low/)
         ).toBeInTheDocument()
         expect(screen.getByText(/captain-01/)).toHaveTextContent(
             'Builds and deployments may fail.'

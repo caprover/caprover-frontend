@@ -360,8 +360,8 @@ it('limits matching and mismatched app lists to two rows each', async () => {
     expect(screen.getByText('+ 3 more')).toHaveAttribute('href', '/apps')
     expect(screen.queryByText('+ 1 more')).not.toBeInTheDocument()
     expect(
-        screen.getByText('Fewer instances are running than expected.')
-    ).toBeInTheDocument()
+        screen.getAllByText('Fewer instances are running than expected.')
+    ).toHaveLength(2)
 })
 
 it('counts stopped apps with matching zero instances as healthy', async () => {

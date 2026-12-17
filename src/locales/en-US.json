@@ -567,6 +567,7 @@
   "overview.nodes_unavailable": "Node data is unavailable. Refresh to try again.",
   "overview.previous_task_failure": "Previous task failure",
   "overview.recent_deployments": "Recent Deployments",
+  "overview.refresh": "Refresh",
   "overview.review_update": "Review update",
   "overview.running_desired": "Running / desired instances with available runtime data",
   "overview.setup_incomplete": "Initial setup is incomplete.",
