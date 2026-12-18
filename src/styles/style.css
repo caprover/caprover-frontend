@@ -764,11 +764,52 @@ hr {
         'Liberation Mono', Courier, monospace !important;
     overflow: scroll;
     min-height: 250px !important;
-    border-width: 2px;
+    height: 250px;
+    resize: vertical;
+    overflow-wrap: break-word;
+    margin: 0;
+    border: 2px solid var(--ant-color-border);
     border-radius: 5px;
     padding: 10px;
     font-size: 90%;
     width: 100%;
+    color: var(--ant-color-text);
+    background: var(--ant-color-bg-container);
+    --ansi-30: #24292f;
+    --ansi-31: #cf222e;
+    --ansi-32: #116329;
+    --ansi-33: #9a6700;
+    --ansi-34: #0550ae;
+    --ansi-35: #8250df;
+    --ansi-36: #1b7c83;
+    --ansi-37: #6e7781;
+    --ansi-90: #57606a;
+    --ansi-91: #a40e26;
+    --ansi-92: #1a7f37;
+    --ansi-93: #633c01;
+    --ansi-94: #0969da;
+    --ansi-95: #a475f9;
+    --ansi-96: #3192aa;
+    --ansi-97: #8c959f;
+}
+
+html[data-caprover-dark='true'] .logs-output {
+    --ansi-30: #6e7681;
+    --ansi-31: #ff7b72;
+    --ansi-32: #3fb950;
+    --ansi-33: #d29922;
+    --ansi-34: #58a6ff;
+    --ansi-35: #bc8cff;
+    --ansi-36: #39c5cf;
+    --ansi-37: #b1bac4;
+    --ansi-90: #8b949e;
+    --ansi-91: #ffa198;
+    --ansi-92: #56d364;
+    --ansi-93: #e3b341;
+    --ansi-94: #79c0ff;
+    --ansi-95: #d2a8ff;
+    --ansi-96: #56d4dd;
+    --ansi-97: #f0f6fc;
 }
 
 .disabled {

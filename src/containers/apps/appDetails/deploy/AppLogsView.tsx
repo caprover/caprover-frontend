@@ -44,7 +44,6 @@ export default class AppLogsView extends ApiComponent<
             '02000000',
             '03000000', // This is not in the Docker docs, but can actually happen when the log stream is broken https://github.com/caprover/caprover/issues/366
         ]
-        const ansiRegex = Utils.getAnsiColorRegex()
         this.apiManager
             .fetchAppLogsInHex(this.props.appName)
             .then(function (logInfo: { logs: string }) {
@@ -73,7 +72,6 @@ export default class AppLogsView extends ApiComponent<
                         return a.text
                     })
                     .join('')
-                    .replace(ansiRegex, '')
 
                 if (logsProcessed === self.state.appLogsStringified) {
                     return
@@ -150,7 +148,9 @@ export default class AppLogsView extends ApiComponent<
 
         const lines = logs.split('\n')
         const regex = this.convertRegexStringToRegex(filter)
-        const filteredLines = lines.filter((line) => {
+        const ansiRegex = Utils.getAnsiColorRegex()
+        const filteredLines = lines.filter((rawLine) => {
+            const line = rawLine.replace(ansiRegex, '')
             if (regex) {
                 try {
                     return line.match(regex)
@@ -163,7 +163,8 @@ export default class AppLogsView extends ApiComponent<
             }
         })
 
-        return filteredLines.join('\n')
+        // Reset colors at each line so a hidden line cannot leave its style on the next one
+        return filteredLines.join('\u001b[0m\n')
     }
 
     render() {
@@ -285,7 +286,7 @@ export default class AppLogsView extends ApiComponent<
                                 </Col>
                             </Row>
                         </div>
-                        <Input.TextArea
+                        <pre
                             id="applogs-text-id"
                             className="logs-output"
                             style={{
@@ -293,12 +294,14 @@ export default class AppLogsView extends ApiComponent<
                                     ? 'pre-line'
                                     : 'pre',
                             }}
-                            value={self.getFilteredAppLogs(
-                                self.state.appLogsStringified,
-                                self.state.filter
+                        >
+                            {Utils.formatAnsiColors(
+                                self.getFilteredAppLogs(
+                                    self.state.appLogsStringified,
+                                    self.state.filter
+                                )
                             )}
-                            readOnly
-                        />
+                        </pre>
                     </div>
                 </div>
             </div>

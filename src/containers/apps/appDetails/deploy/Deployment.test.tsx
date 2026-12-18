@@ -373,7 +373,7 @@ it('keeps build logs open while a build is running', async () => {
     })
     expect(toggle).toBeDisabled()
     expect(toggle).toHaveAttribute('aria-expanded', 'true')
-    const output = screen.getByDisplayValue(/Build output/)
+    const output = screen.getByText(/Build output/)
     expect(output).toBeVisible()
     const summary = screen.getByText('No active deployment yet')
     expect(summary.compareDocumentPosition(output)).toBe(

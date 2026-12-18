@@ -38,6 +38,67 @@ export default {
         return new RegExp(pattern, 'g')
     },
 
+    formatAnsiColors(inputString: string) {
+        // Renders SGR foreground colors and bold; other escape sequences are dropped.
+        // Colors come from the --ansi-* variables of .logs-output (style.css)
+        const ansiRegex = this.getAnsiColorRegex()
+        const parts: { text: string; color: number; bold: boolean }[] = []
+        let color = 0
+        let bold = false
+        let lastIndex = 0
+
+        const addText = (text: string) => {
+            const last = parts[parts.length - 1]
+            if (!text) return
+            if (last && last.color === color && last.bold === bold)
+                last.text += text
+            else parts.push({ text, color, bold })
+        }
+
+        let match
+        while ((match = ansiRegex.exec(inputString)) !== null) {
+            addText(inputString.substring(lastIndex, match.index))
+            lastIndex = ansiRegex.lastIndex
+
+            const sequence = match[0]
+            if (!sequence.startsWith('\u001B[') || !sequence.endsWith('m'))
+                continue
+
+            const codes = sequence.slice(2, -1).split(';').map(Number)
+            for (let i = 0; i < codes.length; i++) {
+                const code = codes[i]
+                if (code === 38 || code === 48 || code === 58) {
+                    // 256/RGB colors are not supported: skip their parameters
+                    if (code === 38) color = 0
+                    i += codes[i + 1] === 5 ? 2 : 4
+                } else if (code === 0) {
+                    color = 0
+                    bold = false
+                } else if (code === 1) bold = true
+                else if (code === 22) bold = false
+                else if (code === 39) color = 0
+                else if (
+                    (code >= 30 && code <= 37) ||
+                    (code >= 90 && code <= 97)
+                )
+                    color = code
+            }
+        }
+        addText(inputString.substring(lastIndex))
+
+        return parts.map((part, index) => (
+            <span
+                key={index}
+                style={{
+                    color: part.color ? `var(--ansi-${part.color})` : undefined,
+                    fontWeight: part.bold ? 'bold' : undefined,
+                }}
+            >
+                {part.text}
+            </span>
+        ))
+    },
+
     isMobile() {
         return window.innerWidth < 768
     },
