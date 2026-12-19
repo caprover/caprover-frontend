@@ -94,6 +94,37 @@ it("does not show a previous app's runtime beside a renamed app", () => {
     expect(container.querySelector('.ant-badge-status-dot')).not.toBeTruthy()
 })
 
+it('links each project breadcrumb to that project in the app list', () => {
+    const appDetails = new AppDetails({ isMobile: false })
+    appDetails.state = {
+        ...appDetails.state,
+        apiData: {
+            ...apiData,
+            appDefinition: { ...apiData.appDefinition, projectId: 'child' },
+            projects: [
+                { id: 'parent', name: 'Parent', description: '' },
+                {
+                    id: 'child',
+                    name: 'Child',
+                    description: '',
+                    parentProjectId: 'parent',
+                },
+            ],
+        },
+    }
+
+    render(<MemoryRouter>{appDetails.createProjectBreadcrumbs()}</MemoryRouter>)
+
+    expect(screen.getByRole('link', { name: 'Parent' })).toHaveAttribute(
+        'href',
+        '/apps?projectId=parent'
+    )
+    expect(screen.getByRole('link', { name: 'Child' })).toHaveAttribute(
+        'href',
+        '/apps?projectId=child'
+    )
+})
+
 // Exercise the page's save lifecycle and edit dialog without mounting the tabs.
 class AppDetailsSaveTest extends AppDetails {
     render() {

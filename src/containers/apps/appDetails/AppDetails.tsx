@@ -27,6 +27,7 @@ import { History } from 'history'
 import { Fragment, RefObject } from 'react'
 import { connect } from 'react-redux'
 import { RouteComponentProps } from 'react-router'
+import { Link } from 'react-router-dom'
 import ApiManager from '../../../api/ApiManager'
 import ProjectSelector from '../../../components/ProjectSelector'
 import { IMobileComponent } from '../../../models/ContainerProps'
@@ -256,14 +257,17 @@ export class AppDetails extends ApiComponent<
                 />
                 {projectsBreadCrumbs.map((project, index) => (
                     <Fragment key={project.id}>
-                        <span
+                        <Link
+                            to={`/apps?projectId=${project.id}`}
                             style={{
+                                // keeps the link above the absolutely positioned menu row
+                                position: 'relative',
                                 marginInlineStart: 5,
                                 marginInlineEnd: 5,
                             }}
                         >
                             {project.name}
-                        </span>
+                        </Link>
                         {index < projectsBreadCrumbs.length - 1 && (
                             <CaretRightOutlined />
                         )}

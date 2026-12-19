@@ -90,6 +90,16 @@ class AppsTable extends Component<
     constructor(props: any) {
         super(props)
         const urlsQuery = new URLSearchParams(props.search || '').get('q') || ''
+        const urlProjectId = new URLSearchParams(props.search || '').get(
+            'projectId'
+        )
+        if (
+            props.projects.some(
+                (it: ProjectDefinition) => it.id === urlProjectId
+            )
+        ) {
+            LastSelectedKeyMemoryCache.selectedKey = urlProjectId!
+        }
         this.state = {
             searchTerm: urlsQuery,
             showProjects: false,
@@ -98,6 +108,15 @@ class AppsTable extends Component<
             checkedProjectKeys: [],
             selectedProjectId: LastSelectedKeyMemoryCache.selectedKey,
         }
+    }
+
+    componentDidMount() {
+        // Drop projectId once applied, so a reload does not replay it over a later selection.
+        const location = this.props.history.location
+        const query = new URLSearchParams(location.search)
+        if (!query.has('projectId')) return
+        query.delete('projectId')
+        this.props.history.replace({ ...location, search: query.toString() })
     }
 
     appDetailPath(appName: string) {
