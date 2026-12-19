@@ -47,9 +47,10 @@ const projects: ProjectDefinition[] = [
 const renderApps = async (
     availableProjects: ProjectDefinition[] = [],
     isMobile = false,
-    appDefinitions: IAppDef[] = []
+    appDefinitions: IAppDef[] = [],
+    initialEntry = '/apps/'
 ) => {
-    const history = createMemoryHistory({ initialEntries: ['/apps/'] })
+    const history = createMemoryHistory({ initialEntries: [initialEntry] })
     const getAllApps = jest
         .spyOn(ApiManager.prototype, 'getAllApps')
         .mockResolvedValue({
@@ -394,4 +395,42 @@ it('restores focus to Create App after closing with Escape', async () => {
         expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     )
     expect(createApp).toHaveFocus()
+})
+
+// Keep these last, in this order: a known URL project is remembered for the rest of the file.
+it.each([
+    ['unknown', ['api', 'blog']],
+    ['production', ['api']],
+])('applies a known project from the URL once (%s)', async (id, shown) => {
+    const app = (appName: string, projectId: string): IAppDef => ({
+        appName,
+        projectId,
+        deployedVersion: 0,
+        notExposeAsWebApp: true,
+        hasPersistentData: false,
+        hasDefaultSubDomainSsl: false,
+        containerHttpPort: 80,
+        captainDefinitionRelativeFilePath: './captain-definition',
+        forceSsl: false,
+        websocketSupport: true,
+        instanceCount: 1,
+        networks: [],
+        customDomain: [],
+        ports: [],
+        volumes: [],
+        envVars: [],
+        versions: [],
+    })
+    const { history } = await renderApps(
+        projects,
+        false,
+        [app('api', 'production'), app('blog', '')],
+        `/apps?projectId=${id}`
+    )
+    expect(
+        Array.from(document.querySelectorAll('.app-name-link')).map(
+            (link) => link.textContent
+        )
+    ).toEqual(shown)
+    expect(history.location.search).toBe('')
 })
