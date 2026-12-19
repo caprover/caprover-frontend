@@ -89,24 +89,17 @@ class AppsTable extends Component<
 > {
     constructor(props: any) {
         super(props)
-        const urlsQuery = new URLSearchParams(props.search || '').get('q') || ''
-        const urlProjectId = new URLSearchParams(props.search || '').get(
-            'projectId'
-        )
-        if (
-            props.projects.some(
-                (it: ProjectDefinition) => it.id === urlProjectId
-            )
-        ) {
-            LastSelectedKeyMemoryCache.selectedKey = urlProjectId!
-        }
+        const query = new URLSearchParams(this.props.search)
+        const projectId = query.get('projectId')
+        const project = this.props.projects.find((it) => it.id === projectId)
         this.state = {
-            searchTerm: urlsQuery,
+            searchTerm: query.get('q') || '',
             showProjects: false,
             isBulkEditMode: false,
             checkedAppKeys: [],
             checkedProjectKeys: [],
-            selectedProjectId: LastSelectedKeyMemoryCache.selectedKey,
+            selectedProjectId:
+                project?.id ?? LastSelectedKeyMemoryCache.selectedKey,
         }
     }
 
@@ -115,6 +108,7 @@ class AppsTable extends Component<
         const location = this.props.history.location
         const query = new URLSearchParams(location.search)
         if (!query.has('projectId')) return
+        LastSelectedKeyMemoryCache.selectedKey = this.state.selectedProjectId
         query.delete('projectId')
         this.props.history.replace({ ...location, search: query.toString() })
     }
