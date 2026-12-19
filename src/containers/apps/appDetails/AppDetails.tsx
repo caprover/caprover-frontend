@@ -249,7 +249,7 @@ export class AppDetails extends ApiComponent<
         }
 
         return (
-            <div style={{ marginBottom: 10, fontSize: 12 }}>
+            <div className="app-details-breadcrumbs">
                 <FolderOpenOutlined
                     style={{
                         marginInlineEnd: 5,

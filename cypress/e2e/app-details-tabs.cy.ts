@@ -1,7 +1,11 @@
 import type CapRoverTheme from '../../src/styles/theme/CapRoverTheme'
 
 describe('App Details workspace', () => {
-    function visitApp(width: number, theme?: CapRoverTheme) {
+    function visitApp(
+        width: number,
+        theme?: CapRoverTheme,
+        projectPath: string[] = []
+    ) {
         const appName = 'web'
         const responses: Record<string, object> = {
             '/theme/current': { theme },
@@ -9,6 +13,7 @@ describe('App Details workspace', () => {
                 appDefinitions: [
                     {
                         appName,
+                        projectId: projectPath[projectPath.length - 1],
                         instanceCount: 1,
                         versions: [],
                         hasPersistentData: true,
@@ -18,6 +23,14 @@ describe('App Details workspace', () => {
                     },
                 ],
                 rootDomain: 'example.com',
+            },
+            '/user/projects': {
+                projects: projectPath.map((name, index) => ({
+                    id: name,
+                    name,
+                    parentProjectId: projectPath[index - 1],
+                    description: '',
+                })),
             },
             '/user/apps/appData/web': {
                 logs: { lines: [], firstLineNumber: 0 },
@@ -41,6 +54,21 @@ describe('App Details workspace', () => {
         cy.get('.app-details-heading').should('contain', appName)
         cy.document().then((doc) => doc.fonts.ready)
     }
+
+    it('keeps long breadcrumbs and the app menu clickable on mobile', () => {
+        visitApp(390, undefined, [
+            'production',
+            'customer-management-platform',
+            'notifications',
+        ])
+
+        const menu = '.app-details-heading .anticon-more'
+        cy.get(menu).click()
+        cy.contains('.ant-dropdown-menu-item', 'Edit').should('be.visible')
+        cy.get(menu).click()
+        cy.contains('.app-details-heading a', 'notifications').click()
+        cy.contains('.apps-page h4', 'notifications').should('be.visible')
+    })
 
     it('keeps the heading and tab bar in place for tall and short panels', () => {
         visitApp(1440)

@@ -397,11 +397,10 @@ it('restores focus to Create App after closing with Escape', async () => {
     expect(createApp).toHaveFocus()
 })
 
-// Keep these last, in this order: a known URL project is remembered for the rest of the file.
 it.each([
-    ['unknown', ['api', 'blog']],
     ['production', ['api']],
-])('applies a known project from the URL once (%s)', async (id, shown) => {
+    ['unknown', ['api', 'api-docs']],
+])('consumes only the project filter from the URL (%s)', async (id, shown) => {
     const app = (appName: string, projectId: string): IAppDef => ({
         appName,
         projectId,
@@ -424,13 +423,14 @@ it.each([
     const { history } = await renderApps(
         projects,
         false,
-        [app('api', 'production'), app('blog', '')],
-        `/apps?projectId=${id}`
+        [app('api', 'production'), app('api-docs', ''), app('blog', '')],
+        `/apps?projectId=${id}&q=api`
     )
-    expect(
-        Array.from(document.querySelectorAll('.app-name-link')).map(
-            (link) => link.textContent
-        )
-    ).toEqual(shown)
-    expect(history.location.search).toBe('')
+    try {
+        const links = Array.from(document.querySelectorAll('.app-name-link'))
+        expect(links.map((link) => link.textContent)).toEqual(shown)
+        expect(history.location.search).toBe('?q=api')
+    } finally {
+        fireEvent.click(screen.getByText('All projects'))
+    }
 })
