@@ -397,8 +397,11 @@ it('restores focus to Create App after closing with Escape', async () => {
     expect(createApp).toHaveFocus()
 })
 
-// Keep this test last: the selected project is remembered for the rest of the file.
-it('shows the project selected in the URL', async () => {
+// Keep these last, in this order: a known URL project is remembered for the rest of the file.
+it.each([
+    ['unknown', ['api', 'blog']],
+    ['production', ['api']],
+])('applies a known project from the URL once (%s)', async (id, shown) => {
     const app = (appName: string, projectId: string): IAppDef => ({
         appName,
         projectId,
@@ -418,15 +421,16 @@ it('shows the project selected in the URL', async () => {
         envVars: [],
         versions: [],
     })
-    await renderApps(
+    const { history } = await renderApps(
         projects,
         false,
         [app('api', 'production'), app('blog', '')],
-        '/apps?projectId=production'
+        `/apps?projectId=${id}`
     )
     expect(
         Array.from(document.querySelectorAll('.app-name-link')).map(
             (link) => link.textContent
         )
-    ).toEqual(['api'])
+    ).toEqual(shown)
+    expect(history.location.search).toBe('')
 })
