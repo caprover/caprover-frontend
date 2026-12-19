@@ -47,9 +47,10 @@ const projects: ProjectDefinition[] = [
 const renderApps = async (
     availableProjects: ProjectDefinition[] = [],
     isMobile = false,
-    appDefinitions: IAppDef[] = []
+    appDefinitions: IAppDef[] = [],
+    initialEntry = '/apps/'
 ) => {
-    const history = createMemoryHistory({ initialEntries: ['/apps/'] })
+    const history = createMemoryHistory({ initialEntries: [initialEntry] })
     const getAllApps = jest
         .spyOn(ApiManager.prototype, 'getAllApps')
         .mockResolvedValue({
@@ -394,4 +395,38 @@ it('restores focus to Create App after closing with Escape', async () => {
         expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     )
     expect(createApp).toHaveFocus()
+})
+
+// Keep this test last: the selected project is remembered for the rest of the file.
+it('shows the project selected in the URL', async () => {
+    const app = (appName: string, projectId: string): IAppDef => ({
+        appName,
+        projectId,
+        deployedVersion: 0,
+        notExposeAsWebApp: true,
+        hasPersistentData: false,
+        hasDefaultSubDomainSsl: false,
+        containerHttpPort: 80,
+        captainDefinitionRelativeFilePath: './captain-definition',
+        forceSsl: false,
+        websocketSupport: true,
+        instanceCount: 1,
+        networks: [],
+        customDomain: [],
+        ports: [],
+        volumes: [],
+        envVars: [],
+        versions: [],
+    })
+    await renderApps(
+        projects,
+        false,
+        [app('api', 'production'), app('blog', '')],
+        '/apps?projectId=production'
+    )
+    expect(
+        Array.from(document.querySelectorAll('.app-name-link')).map(
+            (link) => link.textContent
+        )
+    ).toEqual(['api'])
 })

@@ -90,6 +90,12 @@ class AppsTable extends Component<
     constructor(props: any) {
         super(props)
         const urlsQuery = new URLSearchParams(props.search || '').get('q') || ''
+        const urlProjectId = new URLSearchParams(props.search || '').get(
+            'projectId'
+        )
+        if (urlProjectId) {
+            LastSelectedKeyMemoryCache.selectedKey = urlProjectId
+        }
         this.state = {
             searchTerm: urlsQuery,
             showProjects: false,
