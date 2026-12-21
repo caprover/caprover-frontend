@@ -1,6 +1,6 @@
 import { CloudDownloadOutlined } from '@ant-design/icons'
 import { Alert, Button, Row } from 'antd'
-import ReactMarkdown from 'react-markdown'
+import Markdown from '../global/Markdown'
 import gfm from 'remark-gfm'
 import { IVersionInfo } from '../../models/IVersionInfo'
 import { localize } from '../../utils/Language'
@@ -108,9 +108,9 @@ export default class CheckUpdate extends ApiComponent<
                                 : 'hide-on-demand'
                         }
                     >
-                        <ReactMarkdown remarkPlugins={[gfm]}>
+                        <Markdown remarkPlugins={[gfm]}>
                             {versionInfo.changeLogMessage || ''}
-                        </ReactMarkdown>
+                        </Markdown>
                     </div>
                 </div>
                 <div className={versionInfo.canUpdate ? '' : 'hide-on-demand'}>
