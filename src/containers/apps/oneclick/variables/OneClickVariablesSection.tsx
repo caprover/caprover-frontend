@@ -1,6 +1,6 @@
 import { Alert, Button, Col, Input, message, Row } from 'antd'
 import { Component } from 'react'
-import ReactMarkdown from 'react-markdown'
+import Markdown from '../../../global/Markdown'
 import gfm from 'remark-gfm'
 import { IHashMapGeneric } from '../../../../models/IHashMapGeneric'
 import { IOneClickVariable } from '../../../../models/IOneClickAppModels'
@@ -84,9 +84,9 @@ export default class OneClickVariablesSection extends Component<
                             !!variable.description ? '' : 'hide-on-demand'
                         }
                     >
-                        <ReactMarkdown remarkPlugins={[gfm]}>
+                        <Markdown remarkPlugins={[gfm]}>
                             {variable.description || ''}
-                        </ReactMarkdown>
+                        </Markdown>
                     </div>
 
                     <Row>

@@ -1,6 +1,6 @@
 import { LoadingOutlined } from '@ant-design/icons'
 import { Alert, Button, Card, Col, Row, Steps } from 'antd'
-import ReactMarkdown from 'react-markdown'
+import Markdown from '../../../global/Markdown'
 import { Prompt } from 'react-router-dom'
 import Toaster from '../../../../utils/Toaster'
 import ApiComponent from '../../../global/ApiComponent'
@@ -184,10 +184,10 @@ It will interrupt the deployment at the current step, leaving the applications i
                                                         whiteSpace: 'pre-wrap',
                                                     }}
                                                 >
-                                                    <ReactMarkdown>
+                                                    <Markdown>
                                                         {deploymentState.successMessage ||
                                                             ''}
-                                                    </ReactMarkdown>
+                                                    </Markdown>
                                                 </div>
                                             }
                                         />

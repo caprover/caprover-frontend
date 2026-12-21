@@ -1,5 +1,5 @@
 import { Card, Col, Row } from 'antd'
-import ReactMarkdown from 'react-markdown'
+import Markdown from '../../../global/Markdown'
 import { RouteComponentProps } from 'react-router'
 import gfm from 'remark-gfm'
 import { IOneClickTemplate } from '../../../../models/IOneClickAppModels'
@@ -142,12 +142,12 @@ export default class OneClickAppConfigPage extends ApiComponent<
                                     paddingRight: 15,
                                 }}
                             >
-                                <ReactMarkdown remarkPlugins={[gfm]}>
+                                <Markdown remarkPlugins={[gfm]}>
                                     {
                                         apiData.caproverOneClickApp.instructions
                                             .start
                                     }
-                                </ReactMarkdown>
+                                </Markdown>
                             </div>
                             <div style={{ height: 40 }} />
                             <OneClickVariablesSection
