@@ -80,7 +80,7 @@ export default class AppConfigs extends Component<
                     }
 
                     // remove any surrounding quotes and extra spaces
-                    value = value.replace(/(^['"]|['"]$)/g, '').trim()
+                    value = value.replace(/^(['"])([\s\S]*)\1$/, '$2').trim()
 
                     obj[key] = value
                 }
@@ -93,7 +93,7 @@ export default class AppConfigs extends Component<
         return envVars
             .map((e) => {
                 let val = e.value
-                if (val.indexOf('\n') >= 0) {
+                if (val.indexOf('\n') >= 0 || /^(['"])[\s\S]*\1$/.test(val)) {
                     val = `"${val.split('\n').join('\\n')}"`
                 }
                 return `${e.key}=${val}`

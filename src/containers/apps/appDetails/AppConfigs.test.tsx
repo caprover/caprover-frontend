@@ -67,12 +67,6 @@ function bulkEdit(envVars: IAppEnvVar[], edit: (bulkVals: string) => string) {
     return calls[calls.length - 1][0].appDefinition.envVars as IAppEnvVar[]
 }
 
-function itFailing(name: string, fn: () => void) {
-    it(name, () => {
-        expect(fn).toThrow()
-    })
-}
-
 beforeAll(() => {
     Object.defineProperty(window, 'matchMedia', {
         configurable: true,
@@ -88,28 +82,25 @@ beforeAll(() => {
 })
 
 describe('env vars bulk edit', () => {
-    itFailing('keeps a quote that only starts the value', () => {
+    it('keeps a quote that only starts the value', () => {
         expect(
             bulkEdit([], () => "FRAME_SRC='self' https://example.com")
         ).toEqual([{ key: 'FRAME_SRC', value: "'self' https://example.com" }])
     })
 
-    itFailing('keeps a quote that only ends the value', () => {
+    it('keeps a quote that only ends the value', () => {
         expect(
             bulkEdit([], () => "FRAME_SRC=https://example.com 'self'")
         ).toEqual([{ key: 'FRAME_SRC', value: "https://example.com 'self'" }])
     })
 
-    itFailing(
-        'keeps different quotes at the start and at the end of the value',
-        () => {
-            expect(
-                bulkEdit([], () => `SCRIPT_SRC='self' "https://example.com"`)
-            ).toEqual([
-                { key: 'SCRIPT_SRC', value: `'self' "https://example.com"` },
-            ])
-        }
-    )
+    it('keeps different quotes at the start and at the end of the value', () => {
+        expect(
+            bulkEdit([], () => `SCRIPT_SRC='self' "https://example.com"`)
+        ).toEqual([
+            { key: 'SCRIPT_SRC', value: `'self' "https://example.com"` },
+        ])
+    })
 
     it('removes a pair of single quotes wrapping the whole value', () => {
         expect(bulkEdit([], () => "GREETING='hello world'")).toEqual([
@@ -129,21 +120,19 @@ describe('env vars bulk edit', () => {
         ])
     })
 
-    itFailing(
-        'preserves existing values when another variable is added',
-        () => {
-            const envVars: IAppEnvVar[] = [
-                { key: 'STARTS', value: "'self' https://example.com" },
-                { key: 'ENDS', value: "https://example.com 'self'" },
-                { key: 'SINGLE', value: "'self'" },
-                { key: 'DOUBLE', value: '"quoted"' },
-                { key: 'LINES', value: 'one\ntwo' },
-                { key: 'PLAIN', value: 'value' },
-            ]
+    it('preserves existing values when another variable is added', () => {
+        const envVars: IAppEnvVar[] = [
+            { key: 'STARTS', value: "'self' https://example.com" },
+            { key: 'ENDS', value: "https://example.com 'self'" },
+            { key: 'SINGLE', value: "'self'" },
+            { key: 'DOUBLE', value: '"quoted"' },
+            { key: 'LINES', value: 'one\ntwo' },
+            { key: 'PLAIN', value: 'value' },
+        ]
 
-            expect(
-                bulkEdit(envVars, (bulkVals) => `${bulkVals}\nNEW=1`)
-            ).toEqual([...envVars, { key: 'NEW', value: '1' }])
-        }
-    )
+        expect(bulkEdit(envVars, (bulkVals) => `${bulkVals}\nNEW=1`)).toEqual([
+            ...envVars,
+            { key: 'NEW', value: '1' },
+        ])
+    })
 })
