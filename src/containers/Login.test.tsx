@@ -13,7 +13,9 @@ jest.mock('../utils/Language', () => ({
     setCurrentLanguageOption: jest.fn(),
 }))
 
-import {
+import { MemoryRouter, Route } from 'react-router'
+import ApiManager from '../api/ApiManager'
+import Login, {
     LOCAL_STORAGE,
     NO_SESSION,
     NormalLoginForm,
@@ -37,6 +39,61 @@ const renderLoginForm = (onLoginRequested = jest.fn()) =>
     render(
         <NormalLoginForm hasOtp={false} onLoginRequested={onLoginRequested} />
     )
+
+describe('Netdata authentication cookie', () => {
+    const exp = Math.floor(Date.now() / 1000) + 3600
+    const tokenWithExpiry = (expiry?: number) => {
+        const payload = btoa(JSON.stringify({ exp: expiry })).replace(/=+$/, '')
+        return `header.${payload}.signature`
+    }
+    const cookie = `captainCookieAuth=${tokenWithExpiry(exp)}`
+
+    afterEach(() => {
+        jest.restoreAllMocks()
+        StorageHelper.clearAuthKeys()
+        document.cookie = 'unrelated=; Path=/; Max-Age=0'
+    })
+
+    it('uses the cookie JWT expiry only for localStorage logins', () => {
+        document.cookie = cookie
+        const write = jest.spyOn(Document.prototype, 'cookie', 'set')
+        StorageHelper.setAuthKeyInSessionStorage('session-token')
+        expect(write).not.toHaveBeenCalled()
+
+        StorageHelper.setAuthKeyInLocalStorage('local-token')
+        expect(write).toHaveBeenCalledWith(
+            expect.stringContaining(
+                `${cookie}; Path=/; Expires=${new Date(exp * 1000).toUTCString()}`
+            )
+        )
+    })
+
+    it.each(['', 'header.!.signature', tokenWithExpiry(), tokenWithExpiry(0)])(
+        'keeps the dashboard login when the cookie is missing, invalid or expired (%s)',
+        (token) => {
+            if (token) document.cookie = `captainCookieAuth=${token}`
+            const write = jest.spyOn(Document.prototype, 'cookie', 'set')
+            StorageHelper.setAuthKeyInLocalStorage('local-token')
+            expect(StorageHelper.getAuthKeyFromStorage()).toBe('local-token')
+            expect(write).not.toHaveBeenCalled()
+        }
+    )
+
+    it('preserves Netdata on login redirect and unrelated cookies on logout', () => {
+        document.cookie = 'unrelated=keep'
+        document.cookie = cookie
+        jest.spyOn(ApiManager, 'isLoggedIn').mockReturnValue(true)
+        render(
+            <MemoryRouter initialEntries={['/login']}>
+                <Route path="/login" component={Login} />
+            </MemoryRouter>
+        )
+        expect(document.cookie).toContain(cookie)
+
+        ApiManager.clearAuthKeys()
+        expect(document.cookie).toBe('unrelated=keep')
+    })
+})
 
 describe('Remember Me login form', () => {
     beforeAll(() => {

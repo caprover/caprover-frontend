@@ -8,7 +8,6 @@ import { isLanguageEnabled, localize } from '../utils/Language'
 import Logger from '../utils/Logger'
 import StorageHelper from '../utils/StorageHelper'
 import Toaster from '../utils/Toaster'
-import Utils from '../utils/Utils'
 import ApiComponent from './global/ApiComponent'
 import LanguageSelector from './global/LanguageSelector'
 
@@ -27,13 +26,6 @@ export default class Login extends ApiComponent<RouteComponentProps<any>, any> {
         this.state = {
             hasOtp: false,
         }
-    }
-
-    componentDidMount(): void {
-        if (super.componentDidMount) {
-            super.componentDidMount()
-        }
-        Utils.deleteAllCookies()
     }
 
     onLoginRequested(password: string, otp: string, loginOption: number) {

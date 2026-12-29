@@ -12,6 +12,7 @@ const sessionStorage = window.sessionStorage
     : fallbackNoOps
 
 const AUTH_KEY = 'CAPROVER_AUTH_KEY'
+const AUTH_COOKIE = 'captainCookieAuth'
 const SIDER_COLLAPSED_STATE = 'CAPROVER_SIDER_COLLAPSED_STATE'
 const SETUP_DISMISSED = 'CAPROVER_SETUP_DISMISSED'
 const DARK_MODE = 'CAPROVER_DARK_MODE'
@@ -30,6 +31,7 @@ class StorageHelper {
     clearAuthKeys() {
         localStorage.setItem(AUTH_KEY, '')
         sessionStorage.setItem(AUTH_KEY, '')
+        document.cookie = `${AUTH_COOKIE}=; Path=/; Max-Age=0`
     }
 
     setAuthKeyInSessionStorage(authKey: string) {
@@ -40,6 +42,31 @@ class StorageHelper {
     setAuthKeyInLocalStorage(authKey: string) {
         localStorage.setItem(AUTH_KEY, authKey)
         sessionStorage.setItem(AUTH_KEY, '')
+        this.persistNetDataCookie()
+    }
+
+    private persistNetDataCookie() {
+        // Netdata uses a separate JWT. Keep the server-issued cookie until its own expiry.
+        try {
+            const cookie = document.cookie
+                .split(/;\s*/)
+                .find((item) => item.startsWith(`${AUTH_COOKIE}=`))
+            if (!cookie) return
+
+            const parts = cookie.split('.')
+            if (parts.length !== 3) return
+            const payload = parts[1].replace(/-/g, '+').replace(/_/g, '/')
+            const exp: unknown = JSON.parse(atob(payload))?.exp
+            if (typeof exp !== 'number') return
+
+            const expires = new Date(exp * 1000)
+            if (!(expires.getTime() > Date.now())) return
+            const secure =
+                window.location.protocol === 'https:' ? '; Secure' : ''
+            document.cookie = `${cookie}; Path=/; Expires=${expires.toUTCString()}; SameSite=Lax${secure}`
+        } catch (error) {
+            Logger.dev('Unable to persist Netdata cookie')
+        }
     }
 
     setRememberMeOptionInLocalStorage(option: number): void {
