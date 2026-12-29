@@ -31,6 +31,10 @@ class StorageHelper {
     clearAuthKeys() {
         localStorage.setItem(AUTH_KEY, '')
         sessionStorage.setItem(AUTH_KEY, '')
+        this.clearNetDataCookie()
+    }
+
+    clearNetDataCookie() {
         document.cookie = `${AUTH_COOKIE}=; Path=/; Max-Age=0`
     }
 
