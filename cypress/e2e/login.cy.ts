@@ -202,58 +202,52 @@ describe('login page', () => {
       cy.get('input[type="radio"][value="3"]').should('be.checked')
     })
 
-    it('stores a successful sessionStorage login in sessionStorage only', () => {
-      cy.intercept(
-        {
-          method: 'POST',
-          url: API_URL,
-        },
-        {
-          statusCode: 200,
+    const token = REAL_PASSWORD_RESPONSE.data.token
+    const loginOptions = [
+      { label: 'No session persistence', local: null, session: null },
+      { label: 'Use sessionStorage', local: '', session: token },
+      { label: 'Use localStorage', local: token, session: '' },
+    ]
+
+    for (const { label, local, session } of loginOptions) {
+      it(`keeps Netdata in sync with the dashboard on reload for ${label}`, () => {
+        const exp = Math.floor(Date.now() / 1000) + 3600
+        const payload = btoa(JSON.stringify({ exp })).replace(/=+$/, '')
+        const cookieToken = `header.${payload}.signature`
+        cy.intercept('POST', API_URL, {
+          headers: { 'set-cookie': `captainCookieAuth=${cookieToken}; Path=/` },
           body: REAL_PASSWORD_RESPONSE,
+        }).as('rememberMeLogin')
+
+        visitLoginPage()
+        openRememberMePanel()
+        cy.contains('.ant-radio-wrapper', label).click()
+        cy.get('input[type=password]').type(REAL_PASSWORD, { force: true })
+        cy.get('button[type=submit]').click()
+        cy.wait('@rememberMeLogin')
+        cy.get('.setup-dismissal').should('exist')
+        cy.window().then((win) => {
+          expect(win.localStorage.getItem(AUTH_KEY)).to.equal(local)
+          expect(win.sessionStorage.getItem(AUTH_KEY)).to.equal(session)
+        })
+        cy.getCookie('captainCookieAuth').then((cookie) => {
+          expect(cookie?.value).to.equal(cookieToken)
+          expect(cookie?.expiry).to.equal(local ? exp : undefined)
+        })
+
+        // Setup can redirect to login without a failed API call triggering logout.
+        cy.setCookie('unrelated', 'keep')
+        cy.reload()
+        if (local || session) {
+          cy.get('.setup-dismissal').should('exist')
+          cy.getCookie('captainCookieAuth').should('have.property', 'value', cookieToken)
+          cy.get('.sidebar-logout').click()
         }
-      ).as('rememberMeSessionLogin')
-
-      visitLoginPage()
-      openRememberMePanel()
-      cy.contains('.ant-radio-wrapper', 'Use sessionStorage').click()
-      cy.get('input[type=password]').type(REAL_PASSWORD, { force: true })
-      cy.get('button[type=submit]').click()
-      cy.wait('@rememberMeSessionLogin')
-
-      cy.window().then((win) => {
-        expect(win.sessionStorage.getItem(AUTH_KEY)).to.equal(
-          REAL_PASSWORD_RESPONSE.data.token
-        )
-        expect(win.localStorage.getItem(AUTH_KEY)).to.equal('')
+        cy.location('hash').should('eq', '#/login')
+        cy.get('input[type=password]').should('be.visible')
+        cy.getCookie('captainCookieAuth').should('not.exist')
+        cy.getCookie('unrelated').should('have.property', 'value', 'keep')
       })
-    })
-
-    it('stores a successful localStorage login in localStorage only', () => {
-      cy.intercept(
-        {
-          method: 'POST',
-          url: API_URL,
-        },
-        {
-          statusCode: 200,
-          body: REAL_PASSWORD_RESPONSE,
-        }
-      ).as('rememberMeLocalLogin')
-
-      visitLoginPage()
-      openRememberMePanel()
-      cy.contains('.ant-radio-wrapper', 'Use localStorage').click()
-      cy.get('input[type=password]').type(REAL_PASSWORD, { force: true })
-      cy.get('button[type=submit]').click()
-      cy.wait('@rememberMeLocalLogin')
-
-      cy.window().then((win) => {
-        expect(win.localStorage.getItem(AUTH_KEY)).to.equal(
-          REAL_PASSWORD_RESPONSE.data.token
-        )
-        expect(win.sessionStorage.getItem(AUTH_KEY)).to.equal('')
-      })
-    })
+    }
   })
 })

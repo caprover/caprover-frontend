@@ -28,6 +28,12 @@ export default class Login extends ApiComponent<RouteComponentProps<any>, any> {
         }
     }
 
+    componentDidMount() {
+        if (!ApiManager.isLoggedIn()) {
+            StorageHelper.clearNetDataCookie()
+        }
+    }
+
     onLoginRequested(password: string, otp: string, loginOption: number) {
         const self = this
         Logger.dev(`Submitting login with Remember Me option: ${loginOption}`)
